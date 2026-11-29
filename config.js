@@ -23,10 +23,8 @@ window.INVITACION_CONFIG = {
     imagenPapel: "assets/media/MAEIByFrjK8.png",
     lineas: [
       "Mis Quince Años",
-      "Hoy comienza una etapa llena de sueños, ilusiones y alegría.",
-      "Deseo de todo corazón",
-      " que me acompañes a vivir",
-      " esta noche mágica e inolvidable.",
+      "Empieza una nueva etapa llena de sueños, risas y momentos bonitos.",
+      "Me encantaría compartir contigo esta noche tan especial y hacerla inolvidable.",
     ],
   },
 
@@ -134,13 +132,13 @@ window.INVITACION_CONFIG = {
     ],
   },
 
-  // SECCIÓN 6: Ubicación (Letrero San Juan Bosco 675, Sullana)
+  // SECCIÓN 6: Ubicación (Letrero EX Fabrizzio P&G — San Juan Bosco 675, Sullana)
   ubicacion: {
-    imagenFondo: "assets/media/ubicacion-sullana.jpg",
+    imagenFondo: "assets/media/ubicacion-fabrizzio.jpg",
     imagenIconoClic: "assets/media/MAEwp32l0vA.png",
     enlaceMapa:
-      "https://www.google.com/maps/search/?api=1&query=San+Juan+Bosco+675,+Sullana,+Peru",
-    alt: "Ubicación: San Juan Bosco 675, Sullana",
+      "https://www.google.com/maps/place/Fabrizzio+P%26G/@-4.8972495,-80.6963121,18.5z/data=!4m6!3m5!1s0x9035fbaaeca9552d:0xa401602df1222406!8m2!3d-4.8969029!4d-80.6959244!16s%2Fg%2F11rgvd03sb?entry=ttu&g_ep=EgoyMDI2MTEyMy4wIKXMDSoASAFQAw%3D%3D",
+    alt: "Ubicación: EX Fabrizzio P&G (San Juan Bosco 675, Sullana)",
   },
 
   // SECCIÓN 7: Dress Code (Acuarela)

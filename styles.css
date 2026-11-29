@@ -312,13 +312,20 @@ a {
 
 .bienvenida-texto {
   position: absolute;
-  left: calc(47.38 * var(--u));
-  top: calc(40.69 * var(--u));
-  width: calc(157.03 * var(--u));
-  height: calc(236.53 * var(--u));
+  left: calc(44 * var(--u));
+  top: calc(44 * var(--u));
+  width: calc(163 * var(--u));
+  height: calc(230 * var(--u));
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: calc(9 * var(--u));
   font-family: "Awesome Lathusca", Georgia, serif;
-  font-size: calc(17.3333 * var(--u));
-  line-height: 1.38;
+  font-size: calc(16.2 * var(--u));
+  line-height: 1.42;
+  letter-spacing: 0.03em;
+  font-variant-ligatures: none;
+  font-feature-settings: "liga" 0, "clig" 0, "dlig" 0, "calt" 0;
   color: var(--color-azul-marino);
   text-align: center;
   z-index: 3;
@@ -326,6 +333,11 @@ a {
 
 .bienvenida-texto p {
   margin: 0;
+}
+
+.bienvenida-texto p:first-child {
+  font-size: calc(18.5 * var(--u));
+  letter-spacing: 0.04em;
 }
 
 /* ==========================================================================
@@ -361,8 +373,11 @@ a {
   top: calc(28.07 * var(--u));
   width: calc(203 * var(--u));
   font-family: "Awesome Lathusca", Georgia, serif;
-  font-size: calc(15.6 * var(--u));
+  font-size: calc(15.2 * var(--u));
   line-height: 1.38;
+  letter-spacing: 0.025em;
+  font-variant-ligatures: none;
+  font-feature-settings: "liga" 0, "clig" 0, "dlig" 0, "calt" 0;
   color: var(--color-verde-olivo);
   text-align: center;
   z-index: 3;
