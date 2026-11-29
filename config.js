@@ -149,12 +149,14 @@ window.INVITACION_CONFIG = {
     alt: "Dress Code Elegante — Mujeres: vestido largo, Hombres: camisa y corbata. El color perla y plateado están reservados.",
   },
 
-  // SECCIÓN 8: Confirmar Asistencia (Placa cerámica)
+  // SECCIÓN 8: Confirmar Asistencia (Formulario Nombre + DNI -> WhatsApp)
   confirmacion: {
     imagenFondo: "assets/media/MAHJsuXV7ts.png",
-    imagenIconoClic: "assets/media/MAEwp32l0vA.png",
-    enlaceWhatsApp: "https://wa.link/gtg4lv",
-    alt: "Confirmar asistencia por WhatsApp",
+    // Número en formato internacional sin "+" ni espacios (Perú +51)
+    numeroWhatsApp: "51962935852",
+    mensajePlantilla:
+      "¡Hola! Confirmo mi asistencia a los XV Años de Hellen Lucero ✨\n\nNombre: {nombre}\nDNI: {dni}",
+    alt: "Confirmar asistencia aquí",
   },
 
   // SECCIÓN 9: Regalo (Fontana di Trevi) + Despedida

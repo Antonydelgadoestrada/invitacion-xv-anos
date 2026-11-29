@@ -674,42 +674,131 @@ a {
 }
 
 /* ==========================================================================
-   SECCIÓN 7: CONFIRMAR ASISTENCIA — WHATSAPP (401px)
+   SECCIÓN 7: CONFIRMAR ASISTENCIA — FORMULARIO + WHATSAPP (568px)
    ========================================================================== */
 
 .sec-confirmar {
-  height: calc(401 * var(--u));
-}
-
-.confirmar-link {
-  display: block;
-  position: relative;
-  width: 100%;
-  height: 100%;
+  height: calc(608 * var(--u));
+  background-color: #d9c069;
 }
 
 .confirmar-bg {
   left: 0;
   top: 0;
   width: calc(425 * var(--u));
-  height: calc(401.07 * var(--u));
+  height: calc(608 * var(--u));
+  cursor: pointer;
 }
 
 .confirmar-bg > img {
   left: calc(-4.84 * var(--u));
-  top: calc(-59.69 * var(--u));
-  width: calc(429.84 * var(--u));
-  height: calc(574.07 * var(--u));
+  top: calc(-100 * var(--u));
+  width: calc(434 * var(--u));
+  height: calc(708 * var(--u));
 }
 
-.confirmar-hand {
+.confirmar-form {
   position: absolute;
-  left: calc(356.80 * var(--u));
-  top: calc(333.22 * var(--u));
-  width: calc(56.18 * var(--u));
-  height: calc(56.18 * var(--u));
-  z-index: 3;
-  transition: filter 0.2s ease, transform 0.2s ease;
+  left: calc(42 * var(--u));
+  top: calc(352 * var(--u));
+  width: calc(341 * var(--u));
+  background: rgba(255, 253, 246, 0.94);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  border: calc(2 * var(--u)) solid #16325c;
+  border-radius: calc(12 * var(--u));
+  box-shadow: 0 calc(8 * var(--u)) calc(24 * var(--u)) rgba(20, 36, 66, 0.28),
+    inset 0 0 0 calc(3 * var(--u)) rgba(22, 50, 92, 0.14);
+  padding: calc(15 * var(--u)) calc(18 * var(--u)) calc(16 * var(--u));
+  z-index: 4;
+}
+
+.confirmar-field {
+  margin-bottom: calc(10 * var(--u));
+}
+
+.confirmar-label {
+  display: block;
+  font-family: "Old Standard", Georgia, serif;
+  font-weight: 700;
+  font-size: calc(11.5 * var(--u));
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #16325c;
+  margin-bottom: calc(4 * var(--u));
+}
+
+.confirmar-input {
+  width: 100%;
+  height: calc(36 * var(--u));
+  padding: 0 calc(11 * var(--u));
+  font-family: "Arimo", Arial, sans-serif;
+  font-size: calc(13.5 * var(--u));
+  color: #102445;
+  background-color: #ffffff;
+  border: calc(1.3 * var(--u)) solid rgba(22, 50, 92, 0.35);
+  border-radius: calc(7 * var(--u));
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.confirmar-input::placeholder {
+  color: rgba(22, 50, 92, 0.45);
+}
+
+.confirmar-input:focus {
+  border-color: #16325c;
+  box-shadow: 0 0 0 calc(2.5 * var(--u)) rgba(22, 50, 92, 0.15);
+}
+
+.confirmar-feedback {
+  min-height: calc(14 * var(--u));
+  margin: calc(2 * var(--u)) 0 calc(8 * var(--u));
+  font-family: "Arimo", Arial, sans-serif;
+  font-size: calc(11.5 * var(--u));
+  text-align: center;
+  color: #9e2a2b;
+  line-height: 1.25;
+}
+
+.confirmar-feedback.is-success {
+  color: #14532d;
+}
+
+.confirmar-btn {
+  width: 100%;
+  height: calc(40 * var(--u));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: calc(8 * var(--u));
+  background: linear-gradient(135deg, #16325c 0%, #0d2242 100%);
+  color: #ffffff;
+  border: calc(1.2 * var(--u)) solid rgba(244, 217, 147, 0.65);
+  border-radius: calc(8 * var(--u));
+  font-family: "Old Standard", Georgia, serif;
+  font-weight: 700;
+  font-size: calc(12.5 * var(--u));
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  cursor: pointer;
+  box-shadow: 0 calc(4 * var(--u)) calc(12 * var(--u)) rgba(13, 34, 66, 0.3);
+  transition: transform 0.15s ease, filter 0.15s ease;
+}
+
+.confirmar-btn:hover {
+  filter: brightness(1.1);
+}
+
+.confirmar-btn:active {
+  transform: scale(0.985);
+}
+
+.confirmar-wa-icon {
+  width: calc(17 * var(--u));
+  height: calc(17 * var(--u));
+  flex-shrink: 0;
+  color: #f4d993;
 }
 
 /* ==========================================================================

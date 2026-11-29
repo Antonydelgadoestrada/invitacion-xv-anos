@@ -179,17 +179,76 @@
     dcBg.alt = cfg.dressCode.alt;
   }
 
-  // 9. SECCIÓN 7: Confirmar Asistencia
-  const confLink = document.getElementById("confirmar-link");
+  // 9. SECCIÓN 7: Confirmar Asistencia (Formulario -> WhatsApp)
   const confBg = document.getElementById("confirmar-bg-img");
-  const confHand = document.getElementById("confirmar-hand-img");
+  const confPlaque = document.getElementById("confirmar-plaque-area");
+  const confForm = document.getElementById("confirmar-form");
+  const inputNombre = document.getElementById("rsvp-nombre");
+  const inputDni = document.getElementById("rsvp-dni");
+  const rsvpFeedback = document.getElementById("rsvp-feedback");
 
-  if (confLink) confLink.href = cfg.confirmacion.enlaceWhatsApp;
   if (confBg) {
     confBg.src = cfg.confirmacion.imagenFondo;
     confBg.alt = cfg.confirmacion.alt;
   }
-  if (confHand) confHand.src = cfg.confirmacion.imagenIconoClic;
+
+  if (confPlaque && inputNombre) {
+    confPlaque.addEventListener("click", () => {
+      inputNombre.focus();
+    });
+  }
+
+  if (inputDni) {
+    inputDni.addEventListener("input", () => {
+      inputDni.value = inputDni.value.replace(/\D/g, "").slice(0, 8);
+    });
+  }
+
+  if (confForm && inputNombre && inputDni) {
+    confForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const nombre = inputNombre.value.trim();
+      const dni = inputDni.value.trim();
+
+      if (rsvpFeedback) {
+        rsvpFeedback.classList.remove("is-success");
+        rsvpFeedback.textContent = "";
+      }
+
+      if (nombre.length < 2) {
+        if (rsvpFeedback) {
+          rsvpFeedback.textContent = "Por favor, ingresa tu nombre y apellidos.";
+        }
+        inputNombre.focus();
+        return;
+      }
+
+      if (!/^\d{8}$/.test(dni)) {
+        if (rsvpFeedback) {
+          rsvpFeedback.textContent = "Por favor, ingresa un DNI válido de 8 dígitos.";
+        }
+        inputDni.focus();
+        return;
+      }
+
+      const numero = String(cfg.confirmacion.numeroWhatsApp || "51962935852").replace(/\D/g, "");
+      const plantilla =
+        cfg.confirmacion.mensajePlantilla ||
+        "¡Hola! Confirmo mi asistencia a los XV Años de Hellen Lucero ✨\n\nNombre: {nombre}\nDNI: {dni}";
+      const mensaje = plantilla
+        .replace("{nombre}", nombre)
+        .replace("{dni}", dni);
+
+      const url = `https://wa.me/${numero}?text=${encodeURIComponent(mensaje)}`;
+
+      if (rsvpFeedback) {
+        rsvpFeedback.classList.add("is-success");
+        rsvpFeedback.textContent = "¡Listo! Abriendo WhatsApp para enviar tu confirmación...";
+      }
+
+      window.open(url, "_blank", "noopener,noreferrer");
+    });
+  }
 
   // 10. SECCIÓN 8: Regalo + Despedida
   const regLink = document.getElementById("regalo-link");
