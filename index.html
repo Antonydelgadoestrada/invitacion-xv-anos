@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="es-ES" dir="ltr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mis Quince Años</title>
+    <link rel="icon" type="image/png" href="assets/favicon.png" />
+    <link rel="apple-touch-icon" href="assets/favicon.png" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="invitacion-wrapper" aria-label="Invitación de Mis Quince Años">
+      <!-- ==================== SECCIÓN 0: PORTADA ==================== -->
+      <section class="seccion sec-portada" id="sec-portada" aria-label="Portada">
+        <div class="crop-box portada-bg">
+          <img id="portada-bg-img" src="assets/media/MAHPpHtt0JE.jpg" alt="" />
+        </div>
+
+        <h1 class="portada-nombre" id="portada-nombre">
+          <span>Ana</span>
+          <span>Cristina</span>
+        </h1>
+
+        <p class="portada-subtitulo" id="portada-subtitulo">Mis xv Años</p>
+
+        <div class="crop-box portada-player-art" aria-hidden="true">
+          <img
+            id="portada-player-img"
+            src="assets/media/MAHJs45Wv3M.png"
+            alt=""
+          />
+        </div>
+
+        <iframe
+          id="portada-youtube"
+          class="portada-youtube-overlay"
+          title="Reproducir música de la invitación"
+          src="https://www.youtube-nocookie.com/embed/m3xfP4M50wo"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          allowfullscreen
+        ></iframe>
+      </section>
+
+      <!-- ==================== SECCIÓN 1: BIENVENIDA ==================== -->
+      <section
+        class="seccion sec-bienvenida"
+        id="sec-bienvenida"
+        aria-label="Mensaje de bienvenida"
+      >
+        <div class="crop-box bienvenida-bg">
+          <img
+            id="bienvenida-bg-img"
+            src="assets/media/MAHJspb2gkI.png"
+            alt=""
+          />
+        </div>
+
+        <div class="crop-box bienvenida-papel" aria-hidden="true">
+          <img
+            id="bienvenida-papel-img"
+            src="assets/media/MAEIByFrjK8.png"
+            alt=""
+          />
+        </div>
+
+        <div class="bienvenida-texto" id="bienvenida-texto">
+          <p>Mis Quince Años</p>
+          <p>Hoy comienza una etapa llena de sueños, ilusiones y alegría.</p>
+          <p>Deseo de todo corazón</p>
+          <p>que me acompañes a vivir</p>
+          <p>esta noche mágica e inolvidable.</p>
+        </div>
+      </section>
+
+      <!-- ==================== SECCIÓN 2: PADRES Y PADRINOS ==================== -->
+      <section
+        class="seccion sec-familia"
+        id="sec-familia"
+        aria-label="Padres y padrinos"
+      >
+        <div class="crop-box familia-bg">
+          <img
+            id="familia-bg-img"
+            src="assets/media/MAHJ3Eet-Ws.jpg"
+            alt=""
+          />
+        </div>
+
+        <div class="familia-highlight-padres" aria-hidden="true"></div>
+        <div class="familia-highlight-padrinos" aria-hidden="true"></div>
+
+        <div class="familia-texto" id="familia-texto">
+          <p>Con la bendición de Dios y el amor de mis padres</p>
+          <p>CarLos Cauper dEL AGUILA</p>
+          <p>Jenny Cecilia Vargas AlvaRez</p>
+          <p>junto a mis padrinos</p>
+          <p>Cecilia Viviana Fuentes Vértiz</p>
+          <p>Arturo Arredondo</p>
+          <p>tengo el honor de invitarte</p>
+          <p>a celebrar conmigo este día tan especial</p>
+        </div>
+      </section>
+
+      <!-- ==================== SECCIÓN 3: CUENTA REGRESIVA ==================== -->
+      <section
+        class="seccion sec-countdown"
+        id="sec-countdown"
+        aria-label="Cuenta regresiva"
+      >
+        <div class="crop-box countdown-bg">
+          <img
+            id="countdown-bg-img"
+            src="assets/media/MAHPnF0FWS0.jpg"
+            alt=""
+          />
+        </div>
+
+        <div class="countdown-titulo-1" id="countdown-titulo-1">Días</div>
+        <div class="countdown-titulo-2" id="countdown-titulo-2">faltantes</div>
+
+        <div
+          class="countdown-widget"
+          id="countdown-widget"
+          role="timer"
+          aria-live="off"
+        >
+          <div class="cd-unit">
+            <span class="cd-value" id="cd-dias">00</span>
+            <span class="cd-label">DÍAS</span>
+          </div>
+          <div class="cd-unit cd-sep" aria-hidden="true">
+            <span class="cd-value">:</span>
+            <span class="cd-label">&nbsp;</span>
+          </div>
+          <div class="cd-unit">
+            <span class="cd-value" id="cd-horas">00</span>
+            <span class="cd-label">HORAS</span>
+          </div>
+          <div class="cd-unit cd-sep" aria-hidden="true">
+            <span class="cd-value">:</span>
+            <span class="cd-label">&nbsp;</span>
+          </div>
+          <div class="cd-unit">
+            <span class="cd-value" id="cd-minutos">00</span>
+            <span class="cd-label">MINUTOS</span>
+          </div>
+          <div class="cd-unit cd-sep" aria-hidden="true">
+            <span class="cd-value">:</span>
+            <span class="cd-label">&nbsp;</span>
+          </div>
+          <div class="cd-unit">
+            <span class="cd-value" id="cd-segundos">00</span>
+            <span class="cd-label">SEGUNDOS</span>
+          </div>
+        </div>
+
+        <div class="countdown-fecha" id="countdown-fecha">
+          <span>Fecha:</span>
+          <span>15-08-26</span>
+        </div>
+      </section>
+
+      <!-- ==================== SECCIÓN 4: ITINERARIO ==================== -->
+      <section
+        class="seccion sec-itinerario"
+        id="sec-itinerario"
+        aria-label="Itinerario"
+      >
+        <div class="crop-box itinerario-bg-top" aria-hidden="true">
+          <img
+            id="itinerario-bg-top-img"
+            src="assets/media/MAHNKOzoqf4.png"
+            alt=""
+          />
+        </div>
+        <div class="crop-box itinerario-bg-bottom" aria-hidden="true">
+          <img
+            id="itinerario-bg-bottom-img"
+            src="assets/media/MAHNKOzoqf4.png"
+            alt=""
+          />
+        </div>
+
+        <h2 class="itinerario-titulo" id="itinerario-titulo">Itinerario</h2>
+
+        <div class="itinerario-lista" id="itinerario-lista"></div>
+      </section>
+
+      <!-- ==================== SECCIÓN 5: UBICACIÓN ==================== -->
+      <section
+        class="seccion sec-ubicacion clickable-section"
+        id="sec-ubicacion"
+        aria-label="Ubicación del evento"
+      >
+        <a
+          id="ubicacion-link"
+          class="ubicacion-link"
+          href="https://www.google.com/maps/place/data=!4m2!3m1!1s0x9035f911ba6d252f:0x96dcd19b1cf909d2?entry=s&sa=X&ved=2ahUKEwjS94_HlZeVAxUeALkGHY27ABkQ4kB6BAgWEAA&g_ep=Eg1tbF8yMDI2MDYxNF8wIOC7DCoASAJQAg%3D%3D"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <div class="crop-box ubicacion-bg">
+            <img
+              id="ubicacion-bg-img"
+              src="assets/media/MAHNKSCW-vs.jpg"
+              alt="Ubicación: Casa Club"
+            />
+          </div>
+          <img
+            id="ubicacion-hand-img"
+            class="ubicacion-hand click-hand"
+            src="assets/media/MAEwp32l0vA.png"
+            alt="Abrir ubicación en Google Maps"
+          />
+        </a>
+      </section>
+
+      <!-- ==================== SECCIÓN 6: DRESS CODE ==================== -->
+      <section
+        class="seccion sec-dresscode"
+        id="sec-dresscode"
+        aria-label="Código de vestimenta"
+      >
+        <div class="crop-box dresscode-bg">
+          <img
+            id="dresscode-bg-img"
+            src="assets/media/MAHPnN-paO8.jpg"
+            alt="Dress Code Elegante"
+          />
+        </div>
+      </section>
+
+      <!-- ==================== SECCIÓN 7: CONFIRMAR ASISTENCIA ==================== -->
+      <section
+        class="seccion sec-confirmar clickable-section"
+        id="sec-confirmar"
+        aria-label="Confirmar asistencia"
+      >
+        <a
+          id="confirmar-link"
+          class="confirmar-link"
+          href="https://wa.link/gtg4lv"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <div class="crop-box confirmar-bg">
+            <img
+              id="confirmar-bg-img"
+              src="assets/media/MAHJsuXV7ts.png"
+              alt="Confirmar asistencia aquí"
+            />
+          </div>
+          <img
+            id="confirmar-hand-img"
+            class="confirmar-hand click-hand"
+            src="assets/media/MAEwp32l0vA.png"
+            alt="Confirmar por WhatsApp"
+          />
+        </a>
+      </section>
+
+      <!-- ==================== SECCIÓN 8: REGALO + DESPEDIDA ==================== -->
+      <section
+        class="seccion sec-regalo"
+        id="sec-regalo"
+        aria-label="Regalo y mensaje final"
+      >
+        <a
+          id="regalo-link"
+          class="regalo-area clickable-section"
+          href="https://canva.link/neegk439nkxu7wl"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <div class="crop-box regalo-bg">
+            <img
+              id="regalo-bg-img"
+              src="assets/media/MAHNKMfiBk0.jpg"
+              alt="Fontana di Trevi"
+            />
+          </div>
+
+          <img
+            id="regalo-hand-img"
+            class="regalo-hand click-hand"
+            src="assets/media/MAEwp32l0vA.png"
+            alt="Colaborar con el regalo"
+          />
+
+          <div class="crop-box regalo-papel" aria-hidden="true">
+            <img
+              id="regalo-papel-img"
+              src="assets/media/MAE-me-Zy6A.png"
+              alt=""
+            />
+          </div>
+
+          <div class="regalo-texto" id="regalo-texto">
+            Si deseas colaborar con mi regalo, dar clic aquí
+          </div>
+        </a>
+
+        <div class="despedida-bloque">
+          <div class="despedida-titulo" id="despedida-titulo">
+            ¡ tu presencia es importante para nosotros!
+          </div>
+          <div class="despedida-subtitulo" id="despedida-subtitulo">
+            Te esperamos
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SECCIÓN 9: GALERÍA DE FOTOS ==================== -->
+      <section
+        class="seccion sec-galeria"
+        id="sec-galeria"
+        aria-label="Galería de fotos"
+      ></section>
+    </main>
+
+    <script src="config.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
