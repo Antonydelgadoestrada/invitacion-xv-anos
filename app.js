@@ -290,6 +290,47 @@
     });
   }
 
+  // 12. SECCIÓN 10: Colaboradores simbólicos (Producción & Música)
+  const colabTitulo = document.getElementById("colab-titulo");
+  const colabGrid = document.getElementById("colab-grid");
+
+  if (cfg.colaboradores) {
+    if (colabTitulo && cfg.colaboradores.titulo) {
+      colabTitulo.textContent = cfg.colaboradores.titulo;
+    }
+    if (colabGrid && Array.isArray(cfg.colaboradores.empresas)) {
+      colabGrid.innerHTML = "";
+      cfg.colaboradores.empresas.forEach((emp, idx) => {
+        if (idx > 0) {
+          const sep = document.createElement("div");
+          sep.className = "colab-sep";
+          sep.setAttribute("aria-hidden", "true");
+          colabGrid.appendChild(sep);
+        }
+
+        const item = document.createElement("div");
+        item.className = "colab-item";
+
+        const wrap = document.createElement("div");
+        wrap.className = "colab-logo-wrap";
+
+        const img = document.createElement("img");
+        img.src = emp.logo;
+        img.alt = emp.nombre;
+        img.className = `colab-logo ${emp.clase || ""}`.trim();
+
+        const label = document.createElement("span");
+        label.className = "colab-nombre";
+        label.textContent = emp.nombre;
+
+        wrap.appendChild(img);
+        item.appendChild(wrap);
+        item.appendChild(label);
+        colabGrid.appendChild(item);
+      });
+    }
+  }
+
   function escapeHtml(str) {
     return String(str)
       .replace(/&/g, "&amp;")

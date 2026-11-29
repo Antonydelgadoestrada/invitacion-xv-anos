@@ -936,3 +936,123 @@ a {
   left: 0;
   width: calc(425 * var(--u));
 }
+
+/* ==========================================================================
+   SECCIÓN 10: COLABORADORES SIMBÓLICOS (PRODUCCIÓN & MÚSICA)
+   ========================================================================== */
+
+.sec-colaboradores {
+  padding: calc(26 * var(--u)) calc(28 * var(--u)) calc(42 * var(--u));
+  background-color: var(--color-bg);
+  text-align: center;
+}
+
+.colab-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: calc(10 * var(--u));
+  margin-bottom: calc(16 * var(--u));
+}
+
+.colab-line {
+  width: calc(78 * var(--u));
+  height: calc(1 * var(--u));
+  background: linear-gradient(
+    90deg,
+    rgba(198, 165, 98, 0) 0%,
+    rgba(198, 165, 98, 0.75) 50%,
+    rgba(198, 165, 98, 0) 100%
+  );
+}
+
+.colab-diamond {
+  width: calc(5.5 * var(--u));
+  height: calc(5.5 * var(--u));
+  background-color: #c6a562;
+  transform: rotate(45deg);
+  opacity: 0.85;
+}
+
+.colab-titulo {
+  font-family: "Old Standard", Georgia, serif;
+  font-size: calc(10.5 * var(--u));
+  font-weight: 400;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: #8c6a2b;
+  margin-bottom: calc(20 * var(--u));
+}
+
+.colab-grid {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: calc(14 * var(--u)) calc(14 * var(--u));
+}
+
+.colab-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: calc(156 * var(--u));
+  padding: calc(6 * var(--u)) calc(4 * var(--u));
+}
+
+.colab-logo-wrap {
+  height: calc(54 * var(--u));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: calc(8 * var(--u));
+}
+
+.colab-logo {
+  max-width: calc(110 * var(--u));
+  max-height: calc(50 * var(--u));
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  opacity: 0.92;
+  transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+.colab-logo--matt {
+  max-height: calc(42 * var(--u));
+  max-width: calc(96 * var(--u));
+}
+
+.colab-logo--jk {
+  max-height: calc(52 * var(--u));
+  max-width: calc(108 * var(--u));
+  filter: drop-shadow(0 calc(1 * var(--u)) calc(1.5 * var(--u)) rgba(22, 50, 92, 0.14));
+}
+
+.colab-item:hover .colab-logo {
+  opacity: 1;
+  transform: scale(1.03);
+}
+
+.colab-nombre {
+  font-family: "Old Standard", Georgia, serif;
+  font-size: calc(9.5 * var(--u));
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: #16325c;
+  opacity: 0.85;
+}
+
+.colab-sep {
+  width: calc(1 * var(--u));
+  height: calc(44 * var(--u));
+  background: linear-gradient(
+    180deg,
+    rgba(198, 165, 98, 0) 0%,
+    rgba(198, 165, 98, 0.55) 50%,
+    rgba(198, 165, 98, 0) 100%
+  );
+  flex-shrink: 0;
+}

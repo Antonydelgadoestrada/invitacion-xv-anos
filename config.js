@@ -196,4 +196,21 @@ window.INVITACION_CONFIG = {
       crop: { left: -751.86, top: -700.97, width: 1556.40, height: 2075.20 },
     },
   ],
+
+  // SECCIÓN 11: Empresas y colaboradores simbólicos (Producción & Música)
+  colaboradores: {
+    titulo: "Producción & Música",
+    empresas: [
+      {
+        nombre: "JK Producciones",
+        logo: "assets/media/logo-jk-producciones.png",
+        clase: "colab-logo--jk",
+      },
+      {
+        nombre: "DJ Matt",
+        logo: "assets/media/logo-dj-matt.png",
+        clase: "colab-logo--matt",
+      },
+    ],
+  },
 };
