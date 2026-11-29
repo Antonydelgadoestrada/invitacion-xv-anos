@@ -5,11 +5,11 @@
  */
 window.INVITACION_CONFIG = {
   // Título de la pestaña del navegador
-  tituloPagina: "Mis Quince Años",
+  tituloPagina: "Mis Quince Años - Hellen Lucero",
 
   // SECCIÓN 1: Portada (Arco dorado y limones)
   portada: {
-    nombreLineas: ["Ana", "Cristina"],
+    nombreLineas: ["Hellen", "Lucero"],
     subtitulo: "Mis xv Años",
     // ID del video de YouTube para la música de fondo (original: Ricchi E Poveri - Sarà Perché Ti Amo)
     youtubeVideoId: "m3xfP4M50wo",
