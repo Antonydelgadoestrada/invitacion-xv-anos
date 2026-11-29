@@ -490,17 +490,17 @@ a {
 
 .countdown-fecha {
   position: absolute;
-  left: calc(286.97 * var(--u));
-  top: calc(661.93 * var(--u));
-  width: calc(137.86 * var(--u));
-  height: calc(82.07 * var(--u));
+  left: calc(200 * var(--u));
+  top: calc(650 * var(--u));
+  width: calc(215 * var(--u));
+  height: calc(88 * var(--u));
   font-family: "Awesome Lathusca", Georgia, serif;
-  font-size: calc(36.25 * var(--u));
-  line-height: 1.07;
-  letter-spacing: 0.025em;
+  font-size: calc(30 * var(--u));
+  line-height: 1.08;
+  letter-spacing: 0.02em;
   color: var(--color-blanco);
-  text-align: center;
-  text-shadow: 0 calc(2 * var(--u)) calc(10 * var(--u)) rgba(0, 0, 0, 0.38);
+  text-align: right;
+  text-shadow: 0 calc(2 * var(--u)) calc(10 * var(--u)) rgba(0, 0, 0, 0.42);
   z-index: 2;
 }
 

@@ -35,8 +35,8 @@ window.INVITACION_CONFIG = {
     imagenFondo: "assets/media/MAHJ3Eet-Ws.jpg",
     introPadres: "Con la bendición de Dios y el amor de mis padres",
     padres: [
-      "CarLos Cauper dEL AGUILA",
-      "Jenny Cecilia Vargas AlvaRez",
+      "David Sánchez Crisanto",
+      "Hellen I ALBURQUEQUE Fernández",
     ],
     introPadrinos: "junto a mis padrinos",
     padrinos: [
@@ -54,11 +54,11 @@ window.INVITACION_CONFIG = {
     imagenFondo: "assets/media/MAHPnF0FWS0.jpg",
     tituloLinea1: "Días",
     tituloLinea2: "faltantes",
-    // Fecha objetivo en formato ISO con zona horaria (ej. Perú UTC-05:00)
-    fechaObjetivoISO: "2026-08-15T00:00:00-05:00",
+    // Fecha objetivo en formato ISO con zona horaria (Perú UTC-05:00)
+    fechaObjetivoISO: "2026-12-17T00:00:00-05:00",
     // Texto visible en la esquina inferior derecha
     etiquetaFecha: "Fecha:",
-    textoFecha: "15-08-26",
+    textoFecha: "17 de diciembre 26",
   },
 
   // SECCIÓN 5: Itinerario (Coliseo Romano azul)
@@ -134,13 +134,13 @@ window.INVITACION_CONFIG = {
     ],
   },
 
-  // SECCIÓN 6: Ubicación (Letrero Casa Club)
+  // SECCIÓN 6: Ubicación (Letrero San Juan Bosco 675, Sullana)
   ubicacion: {
     imagenFondo: "assets/media/MAHNKSCW-vs.jpg",
     imagenIconoClic: "assets/media/MAEwp32l0vA.png",
     enlaceMapa:
-      "https://www.google.com/maps/place/data=!4m2!3m1!1s0x9035f911ba6d252f:0x96dcd19b1cf909d2?entry=s&sa=X&ved=2ahUKEwjS94_HlZeVAxUeALkGHY27ABkQ4kB6BAgWEAA&g_ep=Eg1tbF8yMDI2MDYxNF8wIOC7DCoASAJQAg%3D%3D",
-    alt: "Ubicación: Casa Club (Ctra. Panamericana N 1018, Sullana 20103)",
+      "https://www.google.com/maps/search/?api=1&query=San+Juan+Bosco+675,+Sullana,+Peru",
+    alt: "Ubicación: San Juan Bosco 675, Sullana",
   },
 
   // SECCIÓN 7: Dress Code (Acuarela)
