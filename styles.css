@@ -347,58 +347,52 @@ a {
 }
 
 /* ==========================================================================
-   SECCIÓN 2: PADRES Y PADRINOS — FOTO VINTAGE CON VELO OSCURO (620px)
+   SECCIÓN 2: PADRES Y PADRINOS — FOTO VINTAGE SUAVE CON TEXTO AL COSTADO (567px)
    ========================================================================== */
 
 .sec-familia {
-  height: calc(620 * var(--u));
-  background-color: #121417;
+  height: calc(567 * var(--u));
+  background-color: #d8d3c8;
 }
 
 .familia-bg {
   left: 0;
   top: 0;
   width: calc(425 * var(--u));
-  height: calc(620 * var(--u));
+  height: calc(567 * var(--u));
 }
 
 .familia-bg > img {
   left: 0;
   top: 0;
   width: calc(425 * var(--u));
-  height: calc(620 * var(--u));
+  height: calc(567 * var(--u));
   object-fit: cover;
-  object-position: center 72%;
-  /* Efecto fotográfico vintage/antiguo suave (sin alterar rasgos reales) */
-  filter: sepia(0.46) contrast(0.92) brightness(0.84) saturate(0.54);
+  object-position: center center;
+  /* Filtro vintage/antiguo suave manteniendo la foto nítida y viva */
+  filter: sepia(0.32) contrast(0.95) brightness(0.96) saturate(0.74);
 }
 
-/* Velo oscuro translúcido + viñeta vintage para atenuar la luz y dar protagonismo al texto */
+/* Velo negro muy sutil y transparente solo para bajar un poco el brillo de la luz */
 .familia-vintage-veil {
   position: absolute;
   inset: 0;
   z-index: 2;
   pointer-events: none;
-  background:
-    radial-gradient(
-      ellipse at 50% 62%,
-      rgba(26, 20, 14, 0.22) 0%,
-      rgba(10, 12, 16, 0.56) 100%
-    ),
-    linear-gradient(
-      180deg,
-      rgba(12, 14, 18, 0.58) 0%,
-      rgba(14, 14, 16, 0.42) 48%,
-      rgba(10, 12, 16, 0.46) 100%
-    );
+  background: linear-gradient(
+    180deg,
+    rgba(12, 14, 18, 0.18) 0%,
+    rgba(12, 14, 18, 0.13) 50%,
+    rgba(12, 14, 18, 0.16) 100%
+  );
 }
 
 .familia-vintage-veil::after {
   content: "";
   position: absolute;
   inset: 0;
-  opacity: 0.14;
-  background-image: radial-gradient(rgba(255, 245, 224, 0.55) 0.5px, transparent 0.5px);
+  opacity: 0.08;
+  background-image: radial-gradient(rgba(255, 245, 224, 0.5) 0.5px, transparent 0.5px);
   background-size: 3px 3px;
   mix-blend-mode: overlay;
 }
@@ -410,17 +404,17 @@ a {
 
 .familia-texto {
   position: absolute;
-  left: calc(46 * var(--u));
-  top: calc(24 * var(--u));
-  width: calc(333 * var(--u));
+  right: calc(14 * var(--u));
+  top: calc(14 * var(--u));
+  width: calc(214 * var(--u));
   font-family: "Awesome Lathusca", Georgia, serif;
-  font-size: calc(15.2 * var(--u));
-  line-height: 1.4;
-  letter-spacing: 0.03em;
+  font-size: calc(12.6 * var(--u));
+  line-height: 1.28;
+  letter-spacing: 0.022em;
   font-variant-ligatures: none;
   font-feature-settings: "liga" 0, "clig" 0, "dlig" 0, "calt" 0;
-  color: #f8f4e8;
-  text-shadow: 0 calc(1 * var(--u)) calc(6 * var(--u)) rgba(0, 0, 0, 0.65);
+  color: #10253a;
+  text-shadow: 0 calc(1 * var(--u)) calc(4 * var(--u)) rgba(255, 252, 244, 0.72);
   text-align: center;
   z-index: 3;
 }
@@ -430,19 +424,18 @@ a {
 }
 
 .familia-highlight-box {
-  background-color: rgba(255, 253, 232, 0.88);
-  color: #162a3d;
+  background-color: rgba(255, 254, 226, 0.88);
+  color: #10253a;
   text-shadow: none;
-  padding: calc(4 * var(--u)) calc(12 * var(--u));
-  margin: calc(5 * var(--u)) auto;
-  border-radius: calc(4 * var(--u));
+  padding: calc(2 * var(--u)) calc(6 * var(--u));
+  margin: calc(2.5 * var(--u)) auto;
+  border-radius: calc(3 * var(--u));
   display: inline-block;
-  width: calc(272 * var(--u));
-  box-shadow: 0 calc(3 * var(--u)) calc(12 * var(--u)) rgba(0, 0, 0, 0.25);
+  width: 100%;
 }
 
 .familia-highlight-box--padrinos {
-  width: calc(242 * var(--u));
+  width: calc(188 * var(--u));
 }
 
 /* ==========================================================================
