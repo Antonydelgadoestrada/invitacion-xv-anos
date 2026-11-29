@@ -241,7 +241,7 @@
           <div class="dc-posdata">
             <span class="dc-posdata-label" id="dc-posdata-label">Posdata:</span>
             <span class="dc-posdata-texto" id="dc-posdata-texto"
-              >Ropa de baño (piscinazo)</span
+              >Incluir ropa de baño (piscina activa)</span
             >
           </div>
         </div>
@@ -321,12 +321,12 @@
         id="sec-regalo"
         aria-label="Regalo y mensaje final"
       >
-        <a
-          id="regalo-link"
+        <button
+          type="button"
+          id="regalo-trigger"
           class="regalo-area clickable-section"
-          href="https://canva.link/neegk439nkxu7wl"
-          target="_blank"
-          rel="noopener noreferrer"
+          aria-haspopup="dialog"
+          aria-controls="regalo-modal"
         >
           <div class="crop-box regalo-bg">
             <img
@@ -340,7 +340,7 @@
             id="regalo-hand-img"
             class="regalo-hand click-hand"
             src="assets/media/MAEwp32l0vA.png"
-            alt="Colaborar con el regalo"
+            alt="Ver datos para colaborar con el regalo"
           />
 
           <div class="crop-box regalo-papel" aria-hidden="true">
@@ -354,7 +354,7 @@
           <div class="regalo-texto" id="regalo-texto">
             Si deseas colaborar con mi regalo, dar clic aquí
           </div>
-        </a>
+        </button>
 
         <div class="despedida-bloque">
           <div class="despedida-titulo" id="despedida-titulo">
@@ -383,6 +383,99 @@
         <div class="colab-grid" id="colab-grid"></div>
       </footer>
     </main>
+
+    <!-- ==================== MODAL ELEGANTE DE REGALO (YAPE + BBVA) ==================== -->
+    <div
+      class="regalo-modal-backdrop"
+      id="regalo-modal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="rm-titulo"
+      hidden
+    >
+      <div class="regalo-modal-card">
+        <img
+          id="rm-bg-img"
+          class="rm-bg"
+          src="assets/media/regalo-modal-fondo.jpg"
+          alt=""
+          aria-hidden="true"
+        />
+
+        <button
+          type="button"
+          class="rm-close"
+          id="rm-close-btn"
+          aria-label="Cerrar ventana"
+        >
+          &times;
+        </button>
+
+        <div class="rm-content">
+          <h3 class="rm-titulo" id="rm-titulo">Lluvia de Sobres</h3>
+          <p class="rm-subtitulo" id="rm-subtitulo">
+            Tu presencia es mi mayor alegría, pero si deseas tener un detalle conmigo:
+          </p>
+
+          <!-- Bloque Yape QR -->
+          <div class="rm-glass-box rm-yape-box">
+            <span class="rm-badge rm-badge--yape">Yape</span>
+            <div class="rm-qr-frame">
+              <img
+                id="rm-qr-img"
+                class="rm-qr-img"
+                src="assets/media/yape-qr.jpg"
+                alt="Código QR de Yape"
+              />
+            </div>
+            <p class="rm-qr-hint">Escanea el código QR desde tu app Yape</p>
+          </div>
+
+          <!-- Bloque Cuenta BBVA Soles + CCI con botón copiar -->
+          <div class="rm-glass-box rm-bank-box">
+            <span class="rm-badge rm-badge--bbva" id="rm-banco-titulo"
+              >Cuenta BBVA Soles</span
+            >
+
+            <div class="rm-account-row">
+              <div class="rm-account-info">
+                <span class="rm-account-label">N° de Cuenta</span>
+                <span class="rm-account-num" id="rm-cuenta"
+                  >0011-0274-0200683677</span
+                >
+              </div>
+              <button
+                type="button"
+                class="rm-copy-btn"
+                id="rm-copy-cuenta"
+                data-copy-target="rm-cuenta"
+              >
+                Copiar
+              </button>
+            </div>
+
+            <div class="rm-account-divider" aria-hidden="true"></div>
+
+            <div class="rm-account-row">
+              <div class="rm-account-info">
+                <span class="rm-account-label">CCI Interbancario</span>
+                <span class="rm-account-num" id="rm-cci"
+                  >01127400020068367785</span
+                >
+              </div>
+              <button
+                type="button"
+                class="rm-copy-btn"
+                id="rm-copy-cci"
+                data-copy-target="rm-cci"
+              >
+                Copiar
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
 
     <script src="config.js"></script>
     <script src="app.js"></script>

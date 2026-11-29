@@ -141,16 +141,16 @@ window.INVITACION_CONFIG = {
     alt: "Ubicación: EX Fabrizzio P&G (San Juan Bosco 675, Sullana)",
   },
 
-  // SECCIÓN 7: Dress Code (Sport Elegante + Posdata Piscinazo)
+  // SECCIÓN 7: Dress Code (Sport Elegante + Posdata Piscina Activa)
   dressCode: {
     titulo: "Dress Code",
     estilo: "Sport Elegante",
     mujeres: "Mujeres: Sport elegante",
     varones: "Varones: Jean y camisa",
     posdataEtiqueta: "Posdata:",
-    posdataTexto: "Ropa de baño (piscinazo)",
+    posdataTexto: "Incluir ropa de baño (piscina activa)",
     imagenIlustracion: "assets/media/dresscode-sport-elegante.jpg",
-    alt: "Dress Code Sport Elegante — Mujeres: sport elegante, Varones: jean y camisa. Posdata: Ropa de baño (piscinazo).",
+    alt: "Dress Code Sport Elegante — Mujeres: sport elegante, Varones: jean y camisa. Posdata: Incluir ropa de baño (piscina activa).",
   },
 
   // SECCIÓN 8: Confirmar Asistencia (Formulario Nombre + DNI -> WhatsApp)
@@ -163,13 +163,21 @@ window.INVITACION_CONFIG = {
     alt: "Confirmar asistencia aquí",
   },
 
-  // SECCIÓN 9: Regalo (Cristo Redentor) + Despedida
+  // SECCIÓN 9: Regalo (Cristo Redentor + Modal elegante con Yape QR y BBVA) + Despedida
   regalo: {
     imagenFondo: "assets/media/regalo-cristo.jpg",
     imagenPapel: "assets/media/MAE-me-Zy6A.png",
     imagenIconoClic: "assets/media/MAEwp32l0vA.png",
     textoBoton: "Si deseas colaborar con mi regalo, dar clic aquí",
-    enlaceRegalo: "https://canva.link/neegk439nkxu7wl",
+    modal: {
+      imagenFondo: "assets/media/regalo-modal-fondo.jpg",
+      titulo: "Lluvia de Sobres",
+      subtitulo: "Tu presencia es mi mayor alegría, pero si deseas tener un detalle conmigo:",
+      imagenQrYape: "assets/media/yape-qr.jpg",
+      bancoTitulo: "Cuenta BBVA Soles",
+      numeroCuenta: "0011-0274-0200683677",
+      cci: "01127400020068367785",
+    },
     despedidaTitulo: "¡ tu presencia es importante para nosotros!",
     despedidaSubtitulo: "Te esperamos",
   },

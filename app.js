@@ -263,8 +263,8 @@
     });
   }
 
-  // 10. SECCIÓN 8: Regalo + Despedida
-  const regLink = document.getElementById("regalo-link");
+  // 10. SECCIÓN 8: Regalo (Modal elegante con Yape QR y BBVA) + Despedida
+  const regTrigger = document.getElementById("regalo-trigger");
   const regBg = document.getElementById("regalo-bg-img");
   const regHand = document.getElementById("regalo-hand-img");
   const regPapel = document.getElementById("regalo-papel-img");
@@ -272,13 +272,113 @@
   const despTit = document.getElementById("despedida-titulo");
   const despSub = document.getElementById("despedida-subtitulo");
 
-  if (regLink) regLink.href = cfg.regalo.enlaceRegalo;
   if (regBg) regBg.src = cfg.regalo.imagenFondo;
   if (regHand) regHand.src = cfg.regalo.imagenIconoClic;
   if (regPapel) regPapel.src = cfg.regalo.imagenPapel;
   if (regTexto) regTexto.textContent = cfg.regalo.textoBoton;
   if (despTit) despTit.textContent = cfg.regalo.despedidaTitulo;
   if (despSub) despSub.textContent = cfg.regalo.despedidaSubtitulo;
+
+  // Poblar y controlar el modal de regalo
+  const regModal = document.getElementById("regalo-modal");
+  const rmCloseBtn = document.getElementById("rm-close-btn");
+  const rmBgImg = document.getElementById("rm-bg-img");
+  const rmTitulo = document.getElementById("rm-titulo");
+  const rmSubtitulo = document.getElementById("rm-subtitulo");
+  const rmQrImg = document.getElementById("rm-qr-img");
+  const rmBancoTit = document.getElementById("rm-banco-titulo");
+  const rmCuenta = document.getElementById("rm-cuenta");
+  const rmCci = document.getElementById("rm-cci");
+
+  if (cfg.regalo.modal) {
+    if (rmBgImg) rmBgImg.src = cfg.regalo.modal.imagenFondo;
+    if (rmTitulo) rmTitulo.textContent = cfg.regalo.modal.titulo;
+    if (rmSubtitulo) rmSubtitulo.textContent = cfg.regalo.modal.subtitulo;
+    if (rmQrImg) rmQrImg.src = cfg.regalo.modal.imagenQrYape;
+    if (rmBancoTit) rmBancoTit.textContent = cfg.regalo.modal.bancoTitulo;
+    if (rmCuenta) rmCuenta.textContent = cfg.regalo.modal.numeroCuenta;
+    if (rmCci) rmCci.textContent = cfg.regalo.modal.cci;
+  }
+
+  function openRegaloModal() {
+    if (!regModal) return;
+    regModal.hidden = false;
+    requestAnimationFrame(() => regModal.classList.add("is-open"));
+    document.body.style.overflow = "hidden";
+  }
+
+  function closeRegaloModal() {
+    if (!regModal) return;
+    regModal.classList.remove("is-open");
+    document.body.style.overflow = "";
+    setTimeout(() => {
+      if (!regModal.classList.contains("is-open")) {
+        regModal.hidden = true;
+      }
+    }, 240);
+  }
+
+  if (regTrigger) {
+    regTrigger.addEventListener("click", openRegaloModal);
+  }
+  if (window.location.hash === "#regalo") {
+    openRegaloModal();
+  }
+  if (rmCloseBtn) {
+    rmCloseBtn.addEventListener("click", closeRegaloModal);
+  }
+  if (regModal) {
+    regModal.addEventListener("click", (e) => {
+      if (e.target === regModal) closeRegaloModal();
+    });
+  }
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && regModal && !regModal.hidden) {
+      closeRegaloModal();
+    }
+  });
+
+  // Botones de copiar número de cuenta / CCI
+  document.querySelectorAll(".rm-copy-btn").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const targetId = btn.getAttribute("data-copy-target");
+      const targetEl = targetId ? document.getElementById(targetId) : null;
+      const text = targetEl ? targetEl.textContent.trim() : "";
+      if (!text) return;
+
+      const showCopied = () => {
+        btn.textContent = "¡Copiado! ✓";
+        btn.classList.add("is-copied");
+        setTimeout(() => {
+          btn.textContent = "Copiar";
+          btn.classList.remove("is-copied");
+        }, 2000);
+      };
+
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(showCopied).catch(() => {
+          fallbackCopy(text);
+          showCopied();
+        });
+      } else {
+        fallbackCopy(text);
+        showCopied();
+      }
+    });
+  });
+
+  function fallbackCopy(val) {
+    const ta = document.createElement("textarea");
+    ta.value = val;
+    ta.style.position = "fixed";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    try {
+      document.execCommand("copy");
+    } catch (_) {}
+    document.body.removeChild(ta);
+  }
 
   // 11. SECCIÓN 9: Colaboradores simbólicos (Producción & Música)
   const colabTitulo = document.getElementById("colab-titulo");
