@@ -448,16 +448,17 @@ a {
 
 .countdown-bg {
   left: 0;
-  top: calc(0.2 * var(--u));
-  width: calc(424.83 * var(--u));
-  height: calc(743.78 * var(--u));
+  top: 0;
+  width: calc(425 * var(--u));
+  height: calc(744 * var(--u));
 }
 
 .countdown-bg > img {
   left: 0;
   top: 0;
-  width: calc(424.83 * var(--u));
-  height: calc(743.78 * var(--u));
+  width: calc(425 * var(--u));
+  height: calc(744 * var(--u));
+  object-fit: cover;
 }
 
 .countdown-titulo-1 {
@@ -492,13 +493,13 @@ a {
   z-index: 2;
 }
 
-/* Widget de cuenta regresiva con alto contraste sobre el canal de Venecia */
+/* Widget de cuenta regresiva posicionado limpiamente sin tapar el carro alegórico ni el sombrero */
 .countdown-widget {
   position: absolute;
   left: calc(62.5 * var(--u));
-  top: calc(466 * var(--u));
+  top: calc(544 * var(--u));
   width: calc(300 * var(--u));
-  height: calc(72 * var(--u));
+  height: calc(70 * var(--u));
   display: flex;
   flex-direction: row;
   justify-content: center;
@@ -706,25 +707,100 @@ a {
 }
 
 /* ==========================================================================
-   SECCIÓN 6: DRESS CODE (646px)
+   SECCIÓN 6: DRESS CODE — SPORT ELEGANTE + POSDATA PISCINAZO
    ========================================================================== */
 
 .sec-dresscode {
-  height: calc(646 * var(--u));
+  background-color: #ffffff;
+  padding: calc(30 * var(--u)) calc(22 * var(--u)) calc(34 * var(--u));
 }
 
-.dresscode-bg {
-  left: 0;
-  top: 0;
-  width: calc(425 * var(--u));
-  height: calc(629.0 * var(--u));
+.dc-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
 }
 
-.dresscode-bg > img {
-  left: 0;
-  top: calc(-0.08 * var(--u));
-  width: calc(425 * var(--u));
-  height: calc(629.21 * var(--u));
+.dc-titulo {
+  font-family: "Awesome Lathusca", Georgia, serif;
+  font-weight: 400;
+  font-size: calc(54 * var(--u));
+  line-height: 1.05;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: #4f6795;
+  font-variant-ligatures: none;
+  font-feature-settings: "liga" 0, "clig" 0, "dlig" 0, "calt" 0;
+  margin-bottom: calc(8 * var(--u));
+}
+
+.dc-estilo {
+  font-family: "Old Standard", Georgia, serif;
+  font-weight: 700;
+  font-size: calc(18 * var(--u));
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #16325c;
+  margin-bottom: calc(8 * var(--u));
+}
+
+.dc-detalles {
+  display: flex;
+  flex-direction: column;
+  gap: calc(3 * var(--u));
+  margin-bottom: calc(14 * var(--u));
+}
+
+.dc-linea {
+  font-family: "Arimo", Arial, sans-serif;
+  font-size: calc(12.5 * var(--u));
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #4a6085;
+  line-height: 1.35;
+}
+
+.dc-ilustracion-wrap {
+  width: calc(380 * var(--u));
+  margin: calc(4 * var(--u)) auto calc(18 * var(--u));
+}
+
+.dc-ilustracion {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.dc-posdata {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: calc(6 * var(--u));
+  background: linear-gradient(135deg, #f1f6fc 0%, #eaf2fb 100%);
+  border: calc(1.2 * var(--u)) solid rgba(79, 103, 149, 0.32);
+  border-radius: calc(10 * var(--u));
+  padding: calc(10 * var(--u)) calc(18 * var(--u));
+  max-width: calc(348 * var(--u));
+  box-shadow: 0 calc(3 * var(--u)) calc(10 * var(--u)) rgba(22, 50, 92, 0.07);
+}
+
+.dc-posdata-label {
+  font-family: "Old Standard", Georgia, serif;
+  font-weight: 700;
+  font-size: calc(12.5 * var(--u));
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #16325c;
+}
+
+.dc-posdata-texto {
+  font-family: "Arimo", Arial, sans-serif;
+  font-weight: 700;
+  font-size: calc(13 * var(--u));
+  letter-spacing: 0.04em;
+  color: #2f588f;
 }
 
 /* ==========================================================================
@@ -971,20 +1047,7 @@ a {
 }
 
 /* ==========================================================================
-   SECCIÓN 9: GALERÍA DE FOTOS (2436px)
-   ========================================================================== */
-
-.sec-galeria {
-  height: calc(2436 * var(--u));
-}
-
-.galeria-item {
-  left: 0;
-  width: calc(425 * var(--u));
-}
-
-/* ==========================================================================
-   SECCIÓN 10: COLABORADORES SIMBÓLICOS (PRODUCCIÓN & MÚSICA)
+   SECCIÓN 9: COLABORADORES SIMBÓLICOS (PRODUCCIÓN & MÚSICA)
    ========================================================================== */
 
 .sec-colaboradores {

@@ -172,10 +172,23 @@
   }
   if (ubHand) ubHand.src = cfg.ubicacion.imagenIconoClic;
 
-  // 8. SECCIÓN 6: Dress Code
+  // 8. SECCIÓN 6: Dress Code (Sport Elegante + Posdata)
+  const dcTit = document.getElementById("dc-titulo");
+  const dcEst = document.getElementById("dc-estilo");
+  const dcMuj = document.getElementById("dc-mujeres");
+  const dcVar = document.getElementById("dc-varones");
+  const dcPdLbl = document.getElementById("dc-posdata-label");
+  const dcPdTxt = document.getElementById("dc-posdata-texto");
   const dcBg = document.getElementById("dresscode-bg-img");
+
+  if (dcTit) dcTit.textContent = cfg.dressCode.titulo;
+  if (dcEst) dcEst.textContent = cfg.dressCode.estilo;
+  if (dcMuj) dcMuj.textContent = cfg.dressCode.mujeres;
+  if (dcVar) dcVar.textContent = cfg.dressCode.varones;
+  if (dcPdLbl) dcPdLbl.textContent = cfg.dressCode.posdataEtiqueta;
+  if (dcPdTxt) dcPdTxt.textContent = cfg.dressCode.posdataTexto;
   if (dcBg) {
-    dcBg.src = cfg.dressCode.imagenFondo;
+    dcBg.src = cfg.dressCode.imagenIlustracion;
     dcBg.alt = cfg.dressCode.alt;
   }
 
@@ -267,30 +280,7 @@
   if (despTit) despTit.textContent = cfg.regalo.despedidaTitulo;
   if (despSub) despSub.textContent = cfg.regalo.despedidaSubtitulo;
 
-  // 11. SECCIÓN 9: Galería
-  const galeriaSec = document.getElementById("sec-galeria");
-  if (galeriaSec) {
-    galeriaSec.innerHTML = "";
-    cfg.galeria.forEach((foto) => {
-      const box = document.createElement("div");
-      box.className = "crop-box galeria-item";
-      box.style.top = `calc(${foto.box.top} * var(--u))`;
-      box.style.height = `calc(${foto.box.height} * var(--u))`;
-
-      const img = document.createElement("img");
-      img.src = foto.imagen;
-      img.alt = foto.alt || "";
-      img.style.left = `calc(${foto.crop.left} * var(--u))`;
-      img.style.top = `calc(${foto.crop.top} * var(--u))`;
-      img.style.width = `calc(${foto.crop.width} * var(--u))`;
-      img.style.height = `calc(${foto.crop.height} * var(--u))`;
-
-      box.appendChild(img);
-      galeriaSec.appendChild(box);
-    });
-  }
-
-  // 12. SECCIÓN 10: Colaboradores simbólicos (Producción & Música)
+  // 11. SECCIÓN 9: Colaboradores simbólicos (Producción & Música)
   const colabTitulo = document.getElementById("colab-titulo");
   const colabGrid = document.getElementById("colab-grid");
 

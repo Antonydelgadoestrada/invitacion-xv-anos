@@ -47,9 +47,9 @@ window.INVITACION_CONFIG = {
     ],
   },
 
-  // SECCIÓN 4: Cuenta Regresiva (Venecia atardecer)
+  // SECCIÓN 4: Cuenta Regresiva (Carnaval de Río en marco de yeso)
   cuentaRegresiva: {
-    imagenFondo: "assets/media/MAHPnF0FWS0.jpg",
+    imagenFondo: "assets/media/countdown-carnaval.jpg",
     tituloLinea1: "Días",
     tituloLinea2: "faltantes",
     // Fecha objetivo en formato ISO con zona horaria (Perú UTC-05:00)
@@ -141,10 +141,16 @@ window.INVITACION_CONFIG = {
     alt: "Ubicación: EX Fabrizzio P&G (San Juan Bosco 675, Sullana)",
   },
 
-  // SECCIÓN 7: Dress Code (Acuarela)
+  // SECCIÓN 7: Dress Code (Sport Elegante + Posdata Piscinazo)
   dressCode: {
-    imagenFondo: "assets/media/MAHPnN-paO8.jpg",
-    alt: "Dress Code Elegante — Mujeres: vestido largo, Hombres: camisa y corbata. El color perla y plateado están reservados.",
+    titulo: "Dress Code",
+    estilo: "Sport Elegante",
+    mujeres: "Mujeres: Sport elegante",
+    varones: "Varones: Jean y camisa",
+    posdataEtiqueta: "Posdata:",
+    posdataTexto: "Ropa de baño (piscinazo)",
+    imagenIlustracion: "assets/media/dresscode-sport-elegante.jpg",
+    alt: "Dress Code Sport Elegante — Mujeres: sport elegante, Varones: jean y camisa. Posdata: Ropa de baño (piscinazo).",
   },
 
   // SECCIÓN 8: Confirmar Asistencia (Formulario Nombre + DNI -> WhatsApp)
@@ -168,36 +174,7 @@ window.INVITACION_CONFIG = {
     despedidaSubtitulo: "Te esperamos",
   },
 
-  // SECCIÓN 10: Galería de Fotos (4 fotografías)
-  galeria: [
-    {
-      imagen: "assets/media/MAHPBtcbydo.png",
-      alt: "Fotografía 1 de la quinceañera",
-      // Encuadre exacto de Canva (px sobre tarjeta de 425px)
-      box: { top: 0, height: 718.96 },
-      crop: { left: -26.76, top: 0, width: 478.53, height: 718.96 },
-    },
-    {
-      imagen: "assets/media/MAHPBuyXUzQ.jpg",
-      alt: "Fotografía 2 de la quinceañera",
-      box: { top: 734.28, height: 683.53 },
-      crop: { left: -14.93, top: 0, width: 454.86, height: 683.53 },
-    },
-    {
-      imagen: "assets/media/MAHPpLc9IB4.png",
-      alt: "Fotografía familiar",
-      box: { top: 1432.81, height: 286.07 },
-      crop: { left: -1.57, top: 0, width: 428.13, height: 286.07 },
-    },
-    {
-      imagen: "assets/media/MAHPg1TzG4Y.png",
-      alt: "Detalle del vestido en el espejo",
-      box: { top: 1733.88, height: 683.53 },
-      crop: { left: -751.86, top: -700.97, width: 1556.40, height: 2075.20 },
-    },
-  ],
-
-  // SECCIÓN 11: Empresas y colaboradores simbólicos (Producción & Música)
+  // SECCIÓN 10: Empresas y colaboradores simbólicos (Producción & Música)
   colaboradores: {
     titulo: "Producción & Música",
     empresas: [
