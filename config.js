@@ -157,9 +157,9 @@ window.INVITACION_CONFIG = {
     alt: "Confirmar asistencia aquí",
   },
 
-  // SECCIÓN 9: Regalo (Fontana di Trevi) + Despedida
+  // SECCIÓN 9: Regalo (Cristo Redentor) + Despedida
   regalo: {
-    imagenFondo: "assets/media/MAHNKMfiBk0.jpg",
+    imagenFondo: "assets/media/regalo-cristo.jpg",
     imagenPapel: "assets/media/MAE-me-Zy6A.png",
     imagenIconoClic: "assets/media/MAEwp32l0vA.png",
     textoBoton: "Si deseas colaborar con mi regalo, dar clic aquí",
