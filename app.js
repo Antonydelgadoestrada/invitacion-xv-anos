@@ -59,18 +59,28 @@
   if (familiaBg) familiaBg.src = cfg.familia.imagenFondo;
   if (familiaTexto) {
     familiaTexto.innerHTML = "";
-    const lineasFamilia = [
-      cfg.familia.introPadres,
-      ...cfg.familia.padres,
-      cfg.familia.introPadrinos,
-      ...cfg.familia.padrinos,
-      ...cfg.familia.cierre,
-    ];
-    lineasFamilia.forEach((linea) => {
+
+    const addLine = (parent, text) => {
       const p = document.createElement("p");
-      p.textContent = linea;
-      familiaTexto.appendChild(p);
-    });
+      p.textContent = text;
+      parent.appendChild(p);
+    };
+
+    addLine(familiaTexto, cfg.familia.introPadres);
+
+    const boxPadres = document.createElement("div");
+    boxPadres.className = "familia-highlight-box";
+    cfg.familia.padres.forEach((nombre) => addLine(boxPadres, nombre));
+    familiaTexto.appendChild(boxPadres);
+
+    addLine(familiaTexto, cfg.familia.introPadrinos);
+
+    const boxPadrinos = document.createElement("div");
+    boxPadrinos.className = "familia-highlight-box familia-highlight-box--padrinos";
+    cfg.familia.padrinos.forEach((nombre) => addLine(boxPadrinos, nombre));
+    familiaTexto.appendChild(boxPadrinos);
+
+    cfg.familia.cierre.forEach((linea) => addLine(familiaTexto, linea));
   }
 
   // 5. SECCIÓN 3: Cuenta Regresiva

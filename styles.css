@@ -350,34 +350,18 @@ a {
   height: calc(731.41 * var(--u));
 }
 
-.familia-highlight-padres {
-  position: absolute;
-  left: calc(17.14 * var(--u));
-  top: calc(71.76 * var(--u));
-  width: calc(196.56 * var(--u));
-  height: calc(44.83 * var(--u));
-  background-color: var(--color-crema);
-  z-index: 2;
-}
-
+.familia-highlight-padres,
 .familia-highlight-padrinos {
-  position: absolute;
-  left: calc(35.83 * var(--u));
-  top: calc(140.76 * var(--u));
-  width: calc(160.27 * var(--u));
-  height: calc(65.47 * var(--u));
-  background-color: var(--color-crema);
-  z-index: 2;
+  display: none;
 }
 
 .familia-texto {
   position: absolute;
-  left: calc(18.78 * var(--u));
+  left: calc(14 * var(--u));
   top: calc(28.07 * var(--u));
-  width: calc(193.27 * var(--u));
-  height: calc(244.95 * var(--u));
+  width: calc(203 * var(--u));
   font-family: "Awesome Lathusca", Georgia, serif;
-  font-size: calc(16.296 * var(--u));
+  font-size: calc(15.6 * var(--u));
   line-height: 1.38;
   color: var(--color-verde-olivo);
   text-align: center;
@@ -386,6 +370,18 @@ a {
 
 .familia-texto p {
   margin: 0;
+}
+
+.familia-highlight-box {
+  background-color: var(--color-crema);
+  padding: calc(2 * var(--u)) calc(6 * var(--u));
+  margin: calc(2 * var(--u)) auto;
+  display: inline-block;
+  width: 100%;
+}
+
+.familia-highlight-box--padrinos {
+  width: calc(168 * var(--u));
 }
 
 /* ==========================================================================
@@ -490,17 +486,16 @@ a {
 
 .countdown-fecha {
   position: absolute;
-  left: calc(200 * var(--u));
-  top: calc(650 * var(--u));
-  width: calc(215 * var(--u));
-  height: calc(88 * var(--u));
+  left: calc(145 * var(--u));
+  top: calc(662 * var(--u));
+  width: calc(268 * var(--u));
   font-family: "Awesome Lathusca", Georgia, serif;
-  font-size: calc(30 * var(--u));
-  line-height: 1.08;
+  font-size: calc(26 * var(--u));
+  line-height: 1.12;
   letter-spacing: 0.02em;
   color: var(--color-blanco);
   text-align: right;
-  text-shadow: 0 calc(2 * var(--u)) calc(10 * var(--u)) rgba(0, 0, 0, 0.42);
+  text-shadow: 0 calc(2 * var(--u)) calc(10 * var(--u)) rgba(0, 0, 0, 0.48);
   z-index: 2;
 }
 

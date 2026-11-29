@@ -136,7 +136,7 @@ window.INVITACION_CONFIG = {
 
   // SECCIÓN 6: Ubicación (Letrero San Juan Bosco 675, Sullana)
   ubicacion: {
-    imagenFondo: "assets/media/MAHNKSCW-vs.jpg",
+    imagenFondo: "assets/media/ubicacion-sullana.jpg",
     imagenIconoClic: "assets/media/MAEwp32l0vA.png",
     enlaceMapa:
       "https://www.google.com/maps/search/?api=1&query=San+Juan+Bosco+675,+Sullana,+Peru",
