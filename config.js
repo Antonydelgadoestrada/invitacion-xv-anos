@@ -7,19 +7,19 @@ window.INVITACION_CONFIG = {
   // Título de la pestaña del navegador
   tituloPagina: "Mis Quince Años - Hellen Lucero",
 
-  // SECCIÓN 1: Portada (Arco dorado y limones)
+  // SECCIÓN 1: Portada (Océano, perlas y medusa)
   portada: {
     nombreLineas: ["Hellen", "Lucero"],
     subtitulo: "Mis xv Años",
     // ID del video de YouTube para la música de fondo (original: Ricchi E Poveri - Sarà Perché Ti Amo)
     youtubeVideoId: "m3xfP4M50wo",
-    imagenFondo: "assets/media/MAHPpHtt0JE.jpg",
+    imagenFondo: "assets/media/portada-oceano.jpg",
     imagenReproductor: "assets/media/MAHJs45Wv3M.png",
   },
 
-  // SECCIÓN 2: Mensaje de bienvenida (Torre de Pisa vintage)
+  // SECCIÓN 2: Mensaje de bienvenida (Acuario azul)
   bienvenida: {
-    imagenFondo: "assets/media/MAHJspb2gkI.png",
+    imagenFondo: "assets/media/bienvenida-acuario.jpg",
     imagenPapel: "assets/media/MAEIByFrjK8.png",
     lineas: [
       "Mis Quince Años",
@@ -28,9 +28,9 @@ window.INVITACION_CONFIG = {
     ],
   },
 
-  // SECCIÓN 3: Padres y Padrinos (Pintura de Venecia)
+  // SECCIÓN 3: Padres y Padrinos (Foto vintage con velo oscuro)
   familia: {
-    imagenFondo: "assets/media/MAHJ3Eet-Ws.jpg",
+    imagenFondo: "assets/media/familia-helicoptero.jpg",
     introPadres: "Con la bendición de Dios y el amor de mis padres",
     padres: [
       "David Sánchez Crisanto",
