@@ -135,7 +135,7 @@ window.INVITACION_CONFIG = {
           clase: "it-brand-logo--matt",
         },
         {
-          nombre: "Blackzy",
+          nombre: "DJ Blackzy",
           logo: "assets/media/logo-blackzy-white.png",
           clase: "it-brand-logo--wide",
         },
@@ -225,7 +225,7 @@ window.INVITACION_CONFIG = {
         clase: "colab-logo--matt",
       },
       {
-        nombre: "Blackzy",
+        nombre: "DJ Blackzy",
         logo: "assets/media/logo-blackzy.png",
         clase: "colab-logo--wide",
       },
