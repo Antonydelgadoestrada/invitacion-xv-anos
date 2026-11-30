@@ -16,15 +16,15 @@
           <img id="portada-bg-img" src="assets/media/portada-oceano.jpg" alt="" />
         </div>
 
-        <h1 class="portada-nombre" id="portada-nombre">
+        <h1 class="portada-nombre anim-hero-1" id="portada-nombre">
           <span>Hellen</span>
           <span>Lucero</span>
         </h1>
 
-        <p class="portada-subtitulo" id="portada-subtitulo">Mis xv Años</p>
+        <p class="portada-subtitulo anim-hero-2" id="portada-subtitulo">Mis xv Años</p>
 
         <!-- Reproductor de audio nativo interactivo (00:00 - 01:26) -->
-        <div class="portada-player" id="portada-player" aria-label="Reproductor de música">
+        <div class="portada-player anim-hero-3" id="portada-player" aria-label="Reproductor de música">
           <div class="pp-track" id="pp-track" role="slider" aria-label="Progreso de la canción" aria-valuemin="0" aria-valuemax="86" aria-valuenow="0" tabindex="0">
             <div class="pp-track-fill" id="pp-track-fill"></div>
             <div class="pp-track-thumb" id="pp-track-thumb"></div>
@@ -92,18 +92,20 @@
           />
         </div>
 
-        <div class="crop-box bienvenida-papel" aria-hidden="true">
+        <div class="bienvenida-card" data-reveal>
           <img
             id="bienvenida-papel-img"
-            src="assets/media/MAEIByFrjK8.png"
+            class="bienvenida-papel-img"
+            src="assets/media/papel-bienvenida.png"
             alt=""
+            aria-hidden="true"
           />
-        </div>
 
-        <div class="bienvenida-texto" id="bienvenida-texto">
-          <p>Mis Quince Años</p>
-          <p>Empieza una nueva etapa llena de sueños, risas y momentos bonitos.</p>
-          <p>Me encantaría compartir contigo esta noche tan especial y hacerla inolvidable.</p>
+          <div class="bienvenida-texto" id="bienvenida-texto">
+            <p>Mis Quince Años</p>
+            <p>Empieza una nueva etapa llena de sueños, risas y momentos bonitos.</p>
+            <p>Me encantaría compartir contigo esta noche tan especial y hacerla inolvidable.</p>
+          </div>
         </div>
       </section>
 
@@ -123,7 +125,7 @@
 
         <div class="familia-vintage-veil" aria-hidden="true"></div>
 
-        <div class="familia-texto" id="familia-texto">
+        <div class="familia-texto" id="familia-texto" data-reveal>
           <p>Con la bendición de Dios y el amor de mis padres</p>
           <p>David Sánchez Crisanto</p>
           <p>Hellen I ALBURQUEQUE Fernández</p>
@@ -146,14 +148,16 @@
           />
         </div>
 
-        <div class="countdown-titulo-1" id="countdown-titulo-1">Días</div>
-        <div class="countdown-titulo-2" id="countdown-titulo-2">faltantes</div>
+        <div class="countdown-titulo-1" id="countdown-titulo-1" data-reveal>Días</div>
+        <div class="countdown-titulo-2" id="countdown-titulo-2" data-reveal data-reveal-delay="120">faltantes</div>
 
         <div
           class="countdown-widget"
           id="countdown-widget"
           role="timer"
           aria-live="off"
+          data-reveal
+          data-reveal-delay="220"
         >
           <div class="cd-unit">
             <span class="cd-value" id="cd-dias">00</span>
@@ -185,7 +189,7 @@
           </div>
         </div>
 
-        <div class="countdown-fecha" id="countdown-fecha">
+        <div class="countdown-fecha" id="countdown-fecha" data-reveal data-reveal-delay="300">
           <span>Fecha:</span>
           <span>17 de diciembre 26</span>
         </div>
@@ -212,7 +216,7 @@
           />
         </div>
 
-        <h2 class="itinerario-titulo" id="itinerario-titulo">Itinerario</h2>
+        <h2 class="itinerario-titulo" id="itinerario-titulo" data-reveal>Itinerario</h2>
 
         <div class="itinerario-lista" id="itinerario-lista"></div>
       </section>
@@ -243,6 +247,12 @@
             src="assets/media/MAEwp32l0vA.png"
             alt="Abrir ubicación en Google Maps"
           />
+          <div class="ubicacion-hint" data-reveal>
+            <svg class="ubicacion-pin-icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path fill="currentColor" d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 0 1 0-5 2.5 2.5 0 0 1 0 5z"/>
+            </svg>
+            <span id="ubicacion-hint-text">Toca para abrir en Google Maps</span>
+          </div>
         </a>
       </section>
 
@@ -253,22 +263,22 @@
         aria-label="Código de vestimenta"
       >
         <div class="dc-container">
-          <h2 class="dc-titulo" id="dc-titulo">Dress Code</h2>
-          <p class="dc-estilo" id="dc-estilo">Sport Elegante</p>
+          <h2 class="dc-titulo" id="dc-titulo" data-reveal>Dress Code</h2>
+          <p class="dc-estilo" id="dc-estilo" data-reveal data-reveal-delay="80">Sport Elegante</p>
 
-          <div class="dc-detalles">
+          <div class="dc-detalles" data-reveal data-reveal-delay="140">
             <p class="dc-linea" id="dc-mujeres">Mujeres: Sport elegante</p>
             <p class="dc-linea" id="dc-varones">Varones: Jean y camisa</p>
           </div>
 
-          <div class="dc-reservados" aria-label="Colores reservados">
+          <div class="dc-reservados" aria-label="Colores reservados" data-reveal data-reveal-delay="200">
             <p class="dc-reservados-titulo" id="dc-reservados-titulo">
               Colores reservados (no vestir)
             </p>
             <div class="dc-swatches" id="dc-swatches"></div>
           </div>
 
-          <div class="dc-ilustracion-wrap">
+          <div class="dc-ilustracion-wrap" data-reveal data-reveal-delay="240">
             <img
               id="dresscode-bg-img"
               class="dc-ilustracion"
@@ -277,7 +287,7 @@
             />
           </div>
 
-          <div class="dc-posdata">
+          <div class="dc-posdata" data-reveal data-reveal-delay="280">
             <span class="dc-posdata-label" id="dc-posdata-label">Posdata:</span>
             <span class="dc-posdata-texto" id="dc-posdata-texto"
               >Ven con tu mejor outfit y no olvides traer tu ropa de baño para
@@ -306,6 +316,7 @@
           id="confirmar-form"
           novalidate
           aria-label="Formulario de confirmación de asistencia"
+          data-reveal
         >
           <div class="confirmar-field">
             <label class="confirmar-label" for="rsvp-nombre"
@@ -386,7 +397,7 @@
           <div class="crop-box regalo-papel" aria-hidden="true">
             <img
               id="regalo-papel-img"
-              src="assets/media/MAE-me-Zy6A.png"
+              src="assets/media/papel-regalo.png"
               alt=""
             />
           </div>
@@ -396,7 +407,7 @@
           </div>
         </button>
 
-        <div class="despedida-bloque">
+        <div class="despedida-bloque" data-reveal>
           <div class="despedida-titulo" id="despedida-titulo">
             ¡ tu presencia es importante para nosotros!
           </div>
@@ -411,6 +422,7 @@
         class="seccion sec-colaboradores"
         id="sec-colaboradores"
         aria-label="Producción y música del evento"
+        data-reveal
       >
         <div class="colab-divider" aria-hidden="true">
           <span class="colab-line"></span>

@@ -306,12 +306,14 @@
 
   if (itLista) {
     itLista.innerHTML = "";
-    cfg.itinerario.eventos.forEach((ev) => {
+    cfg.itinerario.eventos.forEach((ev, idx) => {
       const horaEl = document.createElement("div");
       horaEl.className = ev.destacado
         ? "itinerario-hora itinerario-hora--destacado"
         : "itinerario-hora";
       horaEl.style.top = `calc(${ev.topHora} * var(--u))`;
+      horaEl.setAttribute("data-reveal", "");
+      horaEl.setAttribute("data-reveal-delay", String((idx % 3) * 60));
       horaEl.textContent = ev.hora;
       itLista.appendChild(horaEl);
 
@@ -321,6 +323,8 @@
           ? "itinerario-desc itinerario-desc--destacado"
           : "itinerario-desc";
         descEl.style.top = `calc(${desc.top} * var(--u))`;
+        descEl.setAttribute("data-reveal", "");
+        descEl.setAttribute("data-reveal-delay", String((idx % 3) * 60 + 60));
         descEl.textContent = desc.texto;
         itLista.appendChild(descEl);
       });
@@ -331,6 +335,7 @@
     if (ed && Array.isArray(ed.items) && ed.items.length > 0) {
       const card = document.createElement("div");
       card.className = "itinerario-brands";
+      card.setAttribute("data-reveal", "");
 
       const eyebrow = document.createElement("p");
       eyebrow.className = "it-brands-eyebrow";
@@ -383,6 +388,7 @@
   const ubLink = document.getElementById("ubicacion-link");
   const ubBg = document.getElementById("ubicacion-bg-img");
   const ubHand = document.getElementById("ubicacion-hand-img");
+  const ubHint = document.getElementById("ubicacion-hint-text");
 
   if (ubLink) ubLink.href = cfg.ubicacion.enlaceMapa;
   if (ubBg) {
@@ -390,6 +396,9 @@
     ubBg.alt = cfg.ubicacion.alt;
   }
   if (ubHand) ubHand.src = cfg.ubicacion.imagenIconoClic;
+  if (ubHint && cfg.ubicacion.avisoMapa) {
+    ubHint.textContent = cfg.ubicacion.avisoMapa;
+  }
 
   // 8. SECCIÓN 6: Dress Code (Sport Elegante + Colores Reservados + Posdata)
   const dcTit = document.getElementById("dc-titulo");
@@ -666,6 +675,56 @@
         colabGrid.appendChild(item);
       });
     }
+  }
+
+  // 12. Animaciones de aparición suave al hacer scroll (con respaldo de seguridad para móviles)
+  const revealNodes = Array.from(document.querySelectorAll("[data-reveal]"));
+  if (revealNodes.length > 0 && "IntersectionObserver" in window) {
+    document.documentElement.classList.add("js-anim-ready");
+
+    const showEl = (el) => {
+      const delay = Number(el.getAttribute("data-reveal-delay") || 0);
+      if (delay > 0) {
+        el.style.transitionDelay = `${delay}ms`;
+      }
+      el.classList.add("is-visible");
+    };
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            showEl(entry.target);
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.04, rootMargin: "0px 0px -12px 0px" }
+    );
+
+    revealNodes.forEach((el) => {
+      const rect = el.getBoundingClientRect();
+      if (rect.top < window.innerHeight * 0.96) {
+        showEl(el);
+      } else {
+        observer.observe(el);
+      }
+    });
+
+    // Respaldo de seguridad al hacer scroll en iOS Safari para garantizar visibilidad al 100%
+    const revealVisibleInViewport = () => {
+      revealNodes.forEach((el) => {
+        if (!el.classList.contains("is-visible")) {
+          const r = el.getBoundingClientRect();
+          if (r.top < window.innerHeight + 60) {
+            showEl(el);
+            observer.unobserve(el);
+          }
+        }
+      });
+    };
+    window.addEventListener("scroll", revealVisibleInViewport, { passive: true });
+    setTimeout(revealVisibleInViewport, 400);
   }
 
   function escapeHtml(str) {
