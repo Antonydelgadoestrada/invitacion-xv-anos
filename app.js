@@ -73,12 +73,18 @@
     cfg.familia.padres.forEach((nombre) => addLine(boxPadres, nombre));
     familiaTexto.appendChild(boxPadres);
 
-    addLine(familiaTexto, cfg.familia.introPadrinos);
+    if (
+      cfg.familia.introPadrinos &&
+      Array.isArray(cfg.familia.padrinos) &&
+      cfg.familia.padrinos.length > 0
+    ) {
+      addLine(familiaTexto, cfg.familia.introPadrinos);
 
-    const boxPadrinos = document.createElement("div");
-    boxPadrinos.className = "familia-highlight-box familia-highlight-box--padrinos";
-    cfg.familia.padrinos.forEach((nombre) => addLine(boxPadrinos, nombre));
-    familiaTexto.appendChild(boxPadrinos);
+      const boxPadrinos = document.createElement("div");
+      boxPadrinos.className = "familia-highlight-box familia-highlight-box--padrinos";
+      cfg.familia.padrinos.forEach((nombre) => addLine(boxPadrinos, nombre));
+      familiaTexto.appendChild(boxPadrinos);
+    }
 
     cfg.familia.cierre.forEach((linea) => addLine(familiaTexto, linea));
   }
@@ -172,11 +178,13 @@
   }
   if (ubHand) ubHand.src = cfg.ubicacion.imagenIconoClic;
 
-  // 8. SECCIÓN 6: Dress Code (Sport Elegante + Posdata)
+  // 8. SECCIÓN 6: Dress Code (Sport Elegante + Colores Reservados + Posdata)
   const dcTit = document.getElementById("dc-titulo");
   const dcEst = document.getElementById("dc-estilo");
   const dcMuj = document.getElementById("dc-mujeres");
   const dcVar = document.getElementById("dc-varones");
+  const dcResTit = document.getElementById("dc-reservados-titulo");
+  const dcSwatches = document.getElementById("dc-swatches");
   const dcPdLbl = document.getElementById("dc-posdata-label");
   const dcPdTxt = document.getElementById("dc-posdata-texto");
   const dcBg = document.getElementById("dresscode-bg-img");
@@ -185,6 +193,32 @@
   if (dcEst) dcEst.textContent = cfg.dressCode.estilo;
   if (dcMuj) dcMuj.textContent = cfg.dressCode.mujeres;
   if (dcVar) dcVar.textContent = cfg.dressCode.varones;
+  if (dcResTit && cfg.dressCode.coloresReservadosTitulo) {
+    dcResTit.textContent = cfg.dressCode.coloresReservadosTitulo;
+  }
+  if (dcSwatches && Array.isArray(cfg.dressCode.coloresReservados)) {
+    dcSwatches.innerHTML = "";
+    cfg.dressCode.coloresReservados.forEach((col) => {
+      const item = document.createElement("div");
+      item.className = "dc-swatch-item";
+
+      const circle = document.createElement("span");
+      circle.className = "dc-swatch-circle";
+      circle.style.backgroundColor = col.hex;
+      if (col.textura) {
+        circle.style.backgroundImage = `url("${col.textura}")`;
+      }
+      circle.setAttribute("title", `${col.nombre} (Reservado)`);
+
+      const label = document.createElement("span");
+      label.className = "dc-swatch-name";
+      label.textContent = col.nombre;
+
+      item.appendChild(circle);
+      item.appendChild(label);
+      dcSwatches.appendChild(item);
+    });
+  }
   if (dcPdLbl) dcPdLbl.textContent = cfg.dressCode.posdataEtiqueta;
   if (dcPdTxt) dcPdTxt.textContent = cfg.dressCode.posdataTexto;
   if (dcBg) {

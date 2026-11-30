@@ -347,12 +347,12 @@ a {
 }
 
 /* ==========================================================================
-   SECCIÓN 2: PADRES Y PADRINOS — FOTO VINTAGE SUAVE CON TEXTO AL COSTADO (567px)
+   SECCIÓN 2: PADRES — FOTO NOCTURNA PROFESIONAL (567px)
    ========================================================================== */
 
 .sec-familia {
   height: calc(567 * var(--u));
-  background-color: #d8d3c8;
+  background-color: #0f1120;
 }
 
 .familia-bg {
@@ -369,11 +369,9 @@ a {
   height: calc(567 * var(--u));
   object-fit: cover;
   object-position: center center;
-  /* Filtro vintage/antiguo suave manteniendo la foto nítida y viva */
-  filter: sepia(0.32) contrast(0.95) brightness(0.96) saturate(0.74);
 }
 
-/* Velo negro muy sutil y transparente solo para bajar un poco el brillo de la luz */
+/* Sutil degradado superior-derecho para dar máxima legibilidad sobre el cielo nocturno sin oscurecer a la chica */
 .familia-vintage-veil {
   position: absolute;
   inset: 0;
@@ -381,40 +379,25 @@ a {
   pointer-events: none;
   background: linear-gradient(
     180deg,
-    rgba(12, 14, 18, 0.18) 0%,
-    rgba(12, 14, 18, 0.13) 50%,
-    rgba(12, 14, 18, 0.16) 100%
+    rgba(10, 12, 26, 0.34) 0%,
+    rgba(10, 12, 26, 0.1) 36%,
+    rgba(10, 12, 26, 0) 60%
   );
-}
-
-.familia-vintage-veil::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  opacity: 0.08;
-  background-image: radial-gradient(rgba(255, 245, 224, 0.5) 0.5px, transparent 0.5px);
-  background-size: 3px 3px;
-  mix-blend-mode: overlay;
-}
-
-.familia-highlight-padres,
-.familia-highlight-padrinos {
-  display: none;
 }
 
 .familia-texto {
   position: absolute;
-  right: calc(14 * var(--u));
-  top: calc(14 * var(--u));
-  width: calc(214 * var(--u));
+  right: calc(12 * var(--u));
+  top: calc(16 * var(--u));
+  width: calc(222 * var(--u));
   font-family: "Awesome Lathusca", Georgia, serif;
-  font-size: calc(12.6 * var(--u));
-  line-height: 1.28;
-  letter-spacing: 0.022em;
+  font-size: calc(13.2 * var(--u));
+  line-height: 1.34;
+  letter-spacing: 0.025em;
   font-variant-ligatures: none;
   font-feature-settings: "liga" 0, "clig" 0, "dlig" 0, "calt" 0;
-  color: #10253a;
-  text-shadow: 0 calc(1 * var(--u)) calc(4 * var(--u)) rgba(255, 252, 244, 0.72);
+  color: #ffffff;
+  text-shadow: 0 calc(1.5 * var(--u)) calc(8 * var(--u)) rgba(6, 8, 22, 0.85);
   text-align: center;
   z-index: 3;
 }
@@ -424,18 +407,15 @@ a {
 }
 
 .familia-highlight-box {
-  background-color: rgba(255, 254, 226, 0.88);
-  color: #10253a;
+  background-color: rgba(255, 253, 238, 0.92);
+  color: #16294a;
   text-shadow: none;
-  padding: calc(2 * var(--u)) calc(6 * var(--u));
-  margin: calc(2.5 * var(--u)) auto;
-  border-radius: calc(3 * var(--u));
+  padding: calc(4 * var(--u)) calc(8 * var(--u));
+  margin: calc(5 * var(--u)) auto;
+  border-radius: calc(6 * var(--u));
   display: inline-block;
   width: 100%;
-}
-
-.familia-highlight-box--padrinos {
-  width: calc(188 * var(--u));
+  box-shadow: 0 calc(4 * var(--u)) calc(14 * var(--u)) rgba(0, 0, 0, 0.35);
 }
 
 /* ==========================================================================
@@ -752,6 +732,74 @@ a {
   margin-bottom: calc(14 * var(--u));
 }
 
+.dc-reservados {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: calc(14 * var(--u));
+  padding: calc(10 * var(--u)) calc(18 * var(--u));
+  background: #fafbfe;
+  border: calc(1 * var(--u)) solid rgba(79, 103, 149, 0.22);
+  border-radius: calc(12 * var(--u));
+}
+
+.dc-reservados-titulo {
+  font-family: "Old Standard", Georgia, serif;
+  font-weight: 700;
+  font-size: calc(11 * var(--u));
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #16325c;
+  margin-bottom: calc(9 * var(--u));
+}
+
+.dc-swatches {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: calc(26 * var(--u));
+}
+
+.dc-swatch-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: calc(5 * var(--u));
+}
+
+.dc-swatch-circle {
+  position: relative;
+  width: calc(38 * var(--u));
+  height: calc(38 * var(--u));
+  border-radius: 50%;
+  background-size: cover;
+  background-position: center;
+  border: calc(2 * var(--u)) solid rgba(22, 50, 92, 0.28);
+  box-shadow: 0 calc(3 * var(--u)) calc(8 * var(--u)) rgba(22, 50, 92, 0.12),
+    inset 0 0 0 calc(2 * var(--u)) rgba(255, 255, 255, 0.65);
+  overflow: hidden;
+}
+
+.dc-swatch-circle::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: -15%;
+  width: 130%;
+  height: calc(1.8 * var(--u));
+  background: rgba(156, 43, 53, 0.72);
+  transform: translateY(-50%) rotate(-38deg);
+}
+
+.dc-swatch-name {
+  font-family: "Arimo", Arial, sans-serif;
+  font-weight: 700;
+  font-size: calc(10.5 * var(--u));
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #4a6085;
+}
+
 .dc-linea {
   font-family: "Arimo", Arial, sans-serif;
   font-size: calc(12.5 * var(--u));
@@ -773,34 +821,34 @@ a {
 }
 
 .dc-posdata {
-  display: inline-flex;
-  flex-wrap: wrap;
+  display: flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: calc(6 * var(--u));
+  gap: calc(4 * var(--u));
   background: linear-gradient(135deg, #f1f6fc 0%, #eaf2fb 100%);
   border: calc(1.2 * var(--u)) solid rgba(79, 103, 149, 0.32);
-  border-radius: calc(10 * var(--u));
-  padding: calc(10 * var(--u)) calc(18 * var(--u));
-  max-width: calc(348 * var(--u));
+  border-radius: calc(12 * var(--u));
+  padding: calc(12 * var(--u)) calc(18 * var(--u));
+  max-width: calc(360 * var(--u));
   box-shadow: 0 calc(3 * var(--u)) calc(10 * var(--u)) rgba(22, 50, 92, 0.07);
 }
 
 .dc-posdata-label {
   font-family: "Old Standard", Georgia, serif;
   font-weight: 700;
-  font-size: calc(12.5 * var(--u));
-  letter-spacing: 0.12em;
+  font-size: calc(12 * var(--u));
+  letter-spacing: 0.14em;
   text-transform: uppercase;
   color: #16325c;
 }
 
 .dc-posdata-texto {
   font-family: "Arimo", Arial, sans-serif;
-  font-weight: 700;
-  font-size: calc(13 * var(--u));
-  letter-spacing: 0.04em;
-  color: #2f588f;
+  font-weight: 400;
+  font-size: calc(12.8 * var(--u));
+  line-height: 1.45;
+  color: #264878;
 }
 
 /* ==========================================================================

@@ -28,18 +28,13 @@ window.INVITACION_CONFIG = {
     ],
   },
 
-  // SECCIÓN 3: Padres y Padrinos (Foto vintage con velo oscuro)
+  // SECCIÓN 3: Padres (Foto nocturna profesional, sin padrinos)
   familia: {
-    imagenFondo: "assets/media/familia-helicoptero.jpg",
+    imagenFondo: "assets/media/familia-carnaval-noche.jpg",
     introPadres: "Con la bendición de Dios y el amor de mis padres",
     padres: [
       "David Sánchez Crisanto",
       "Hellen I ALBURQUEQUE Fernández",
-    ],
-    introPadrinos: "junto a mis padrinos",
-    padrinos: [
-      "Cecilia Viviana Fuentes Vértiz",
-      "Arturo Arredondo",
     ],
     cierre: [
       "tengo el honor de invitarte",
@@ -47,9 +42,9 @@ window.INVITACION_CONFIG = {
     ],
   },
 
-  // SECCIÓN 4: Cuenta Regresiva (Carnaval de Río en marco de yeso)
+  // SECCIÓN 4: Cuenta Regresiva (Maracaná en marco de yeso)
   cuentaRegresiva: {
-    imagenFondo: "assets/media/countdown-carnaval.jpg",
+    imagenFondo: "assets/media/countdown-maracana.jpg",
     tituloLinea1: "Días",
     tituloLinea2: "faltantes",
     // Fecha objetivo en formato ISO con zona horaria (Perú UTC-05:00)
@@ -141,16 +136,22 @@ window.INVITACION_CONFIG = {
     alt: "Ubicación: EX Fabrizzio P&G (San Juan Bosco 675, Sullana)",
   },
 
-  // SECCIÓN 7: Dress Code (Sport Elegante + Posdata Piscina Activa)
+  // SECCIÓN 7: Dress Code (Sport Elegante + Colores Reservados + Posdata)
   dressCode: {
     titulo: "Dress Code",
     estilo: "Sport Elegante",
     mujeres: "Mujeres: Sport elegante",
     varones: "Varones: Jean y camisa",
+    coloresReservadosTitulo: "Colores reservados (no vestir)",
+    coloresReservados: [
+      { nombre: "Beige", hex: "#F3DDC6", textura: "assets/media/swatch-beige.jpg" },
+      { nombre: "Celeste", hex: "#C6EEF8", textura: "assets/media/swatch-celeste.png" },
+    ],
     posdataEtiqueta: "Posdata:",
-    posdataTexto: "Incluir ropa de baño (piscina activa)",
+    posdataTexto:
+      "Ven con tu mejor outfit y no olvides traer tu ropa de baño para disfrutar de la piscina.",
     imagenIlustracion: "assets/media/dresscode-sport-elegante.jpg",
-    alt: "Dress Code Sport Elegante — Mujeres: sport elegante, Varones: jean y camisa. Posdata: Incluir ropa de baño (piscina activa).",
+    alt: "Dress Code Sport Elegante — Mujeres: sport elegante, Varones: jean y camisa. Colores reservados: Beige y Celeste.",
   },
 
   // SECCIÓN 8: Confirmar Asistencia (Formulario Nombre + DNI -> WhatsApp)
