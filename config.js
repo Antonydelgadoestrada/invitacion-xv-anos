@@ -126,15 +126,28 @@ window.INVITACION_CONFIG = {
       items: [
         {
           nombre: "JK Producciones",
-          rol: "Activaciones & Show",
           logo: "assets/media/logo-jk-white.png",
           clase: "it-brand-logo--jk",
         },
         {
           nombre: "DJ Matt",
-          rol: "Música en vivo",
           logo: "assets/media/logo-dj-matt-white.png",
           clase: "it-brand-logo--matt",
+        },
+        {
+          nombre: "Blackzy",
+          logo: "assets/media/logo-blackzy-white.png",
+          clase: "it-brand-logo--wide",
+        },
+        {
+          nombre: "Talentos",
+          logo: "assets/media/logo-talentos-white.png",
+          clase: "it-brand-logo--wide",
+        },
+        {
+          nombre: "World Music",
+          logo: "assets/media/logo-world-music-white.png",
+          clase: "it-brand-logo--wm",
         },
       ],
     },
@@ -210,6 +223,21 @@ window.INVITACION_CONFIG = {
         nombre: "DJ Matt",
         logo: "assets/media/logo-dj-matt.png",
         clase: "colab-logo--matt",
+      },
+      {
+        nombre: "Blackzy",
+        logo: "assets/media/logo-blackzy.png",
+        clase: "colab-logo--wide",
+      },
+      {
+        nombre: "Talentos",
+        logo: "assets/media/logo-talentos.png",
+        clase: "colab-logo--wide",
+      },
+      {
+        nombre: "World Music",
+        logo: "assets/media/logo-world-music.png",
+        clase: "colab-logo--wm",
       },
     ],
   },

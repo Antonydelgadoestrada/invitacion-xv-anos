@@ -345,14 +345,7 @@
       const row = document.createElement("div");
       row.className = "it-brands-row";
 
-      ed.items.forEach((item, idx) => {
-        if (idx > 0) {
-          const sep = document.createElement("div");
-          sep.className = "it-brands-sep";
-          sep.setAttribute("aria-hidden", "true");
-          row.appendChild(sep);
-        }
-
+      ed.items.forEach((item) => {
         const col = document.createElement("div");
         col.className = "it-brand-item";
 
@@ -368,14 +361,15 @@
         name.className = "it-brand-name";
         name.textContent = item.nombre;
 
-        const role = document.createElement("span");
-        role.className = "it-brand-role";
-        role.textContent = item.rol || "";
-
         logoWrap.appendChild(img);
         col.appendChild(logoWrap);
         col.appendChild(name);
-        if (item.rol) col.appendChild(role);
+        if (item.rol) {
+          const role = document.createElement("span");
+          role.className = "it-brand-role";
+          role.textContent = item.rol;
+          col.appendChild(role);
+        }
         row.appendChild(col);
       });
 
@@ -646,14 +640,7 @@
     }
     if (colabGrid && Array.isArray(cfg.colaboradores.empresas)) {
       colabGrid.innerHTML = "";
-      cfg.colaboradores.empresas.forEach((emp, idx) => {
-        if (idx > 0) {
-          const sep = document.createElement("div");
-          sep.className = "colab-sep";
-          sep.setAttribute("aria-hidden", "true");
-          colabGrid.appendChild(sep);
-        }
-
+      cfg.colaboradores.empresas.forEach((emp) => {
         const item = document.createElement("div");
         item.className = "colab-item";
 
