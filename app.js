@@ -151,19 +151,75 @@
     itLista.innerHTML = "";
     cfg.itinerario.eventos.forEach((ev) => {
       const horaEl = document.createElement("div");
-      horaEl.className = "itinerario-hora";
+      horaEl.className = ev.destacado
+        ? "itinerario-hora itinerario-hora--destacado"
+        : "itinerario-hora";
       horaEl.style.top = `calc(${ev.topHora} * var(--u))`;
       horaEl.textContent = ev.hora;
       itLista.appendChild(horaEl);
 
       ev.descripciones.forEach((desc) => {
         const descEl = document.createElement("div");
-        descEl.className = "itinerario-desc";
+        descEl.className = ev.destacado
+          ? "itinerario-desc itinerario-desc--destacado"
+          : "itinerario-desc";
         descEl.style.top = `calc(${desc.top} * var(--u))`;
         descEl.textContent = desc.texto;
         itLista.appendChild(descEl);
       });
     });
+
+    // Bloque destacado de empresas (JK Producciones + DJ Matt) dentro del itinerario
+    const ed = cfg.itinerario.empresasDestacadas;
+    if (ed && Array.isArray(ed.items) && ed.items.length > 0) {
+      const card = document.createElement("div");
+      card.className = "itinerario-brands";
+
+      const eyebrow = document.createElement("p");
+      eyebrow.className = "it-brands-eyebrow";
+      eyebrow.textContent = ed.eyebrow || "Con la presencia especial de";
+      card.appendChild(eyebrow);
+
+      const row = document.createElement("div");
+      row.className = "it-brands-row";
+
+      ed.items.forEach((item, idx) => {
+        if (idx > 0) {
+          const sep = document.createElement("div");
+          sep.className = "it-brands-sep";
+          sep.setAttribute("aria-hidden", "true");
+          row.appendChild(sep);
+        }
+
+        const col = document.createElement("div");
+        col.className = "it-brand-item";
+
+        const logoWrap = document.createElement("div");
+        logoWrap.className = "it-brand-logo-wrap";
+
+        const img = document.createElement("img");
+        img.src = item.logo;
+        img.alt = item.nombre;
+        img.className = `it-brand-logo ${item.clase || ""}`.trim();
+
+        const name = document.createElement("span");
+        name.className = "it-brand-name";
+        name.textContent = item.nombre;
+
+        const role = document.createElement("span");
+        role.className = "it-brand-role";
+        role.textContent = item.rol || "";
+
+        logoWrap.appendChild(img);
+        col.appendChild(logoWrap);
+        col.appendChild(name);
+        if (item.rol) col.appendChild(role);
+        row.appendChild(col);
+      });
+
+      card.appendChild(row);
+      itLista.appendChild(card);
+    }
   }
 
   // 7. SECCIÓN 5: Ubicación

@@ -626,24 +626,131 @@ a {
   left: 0;
   width: calc(425 * var(--u));
   font-family: "Clicker Script", cursive;
-  font-size: calc(61.80 * var(--u));
+  font-size: calc(58 * var(--u));
   line-height: 0.95;
   color: var(--color-blanco);
   text-align: center;
 }
 
+.itinerario-hora--destacado {
+  color: #f6df9e;
+  text-shadow: 0 calc(2 * var(--u)) calc(12 * var(--u)) rgba(246, 223, 158, 0.25);
+}
+
 .itinerario-desc {
   position: absolute;
-  left: calc(30 * var(--u));
-  width: calc(365 * var(--u));
+  left: calc(24 * var(--u));
+  width: calc(377 * var(--u));
   font-family: "Old Standard", Georgia, serif;
-  font-size: calc(13.28 * var(--u));
-  line-height: 1.18;
-  letter-spacing: 0.155em;
+  font-size: calc(13 * var(--u));
+  line-height: 1.2;
+  letter-spacing: 0.145em;
   text-transform: uppercase;
   color: var(--color-blanco);
   text-align: center;
   white-space: pre-line;
+}
+
+.itinerario-desc--destacado {
+  color: #f8e8b8;
+  font-weight: 700;
+}
+
+/* Recuadro elegante de empresas (JK Producciones + DJ Matt) dentro del itinerario */
+.itinerario-brands {
+  position: absolute;
+  left: calc(26 * var(--u));
+  top: calc(1062 * var(--u));
+  width: calc(373 * var(--u));
+  padding: calc(16 * var(--u)) calc(14 * var(--u)) calc(15 * var(--u));
+  background: rgba(11, 24, 52, 0.58);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  border: calc(1.2 * var(--u)) solid rgba(244, 217, 147, 0.48);
+  border-radius: calc(14 * var(--u));
+  box-shadow: 0 calc(8 * var(--u)) calc(24 * var(--u)) rgba(4, 10, 26, 0.42);
+  text-align: center;
+}
+
+.it-brands-eyebrow {
+  font-family: "Old Standard", Georgia, serif;
+  font-size: calc(10 * var(--u));
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #f4d993;
+  margin-bottom: calc(12 * var(--u));
+}
+
+.it-brands-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: calc(10 * var(--u));
+}
+
+.it-brand-item {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.it-brand-logo-wrap {
+  height: calc(52 * var(--u));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: calc(6 * var(--u));
+}
+
+.it-brand-logo {
+  max-width: calc(112 * var(--u));
+  max-height: calc(48 * var(--u));
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 calc(2 * var(--u)) calc(8 * var(--u)) rgba(0, 0, 0, 0.35));
+}
+
+.it-brand-logo--matt {
+  max-height: calc(42 * var(--u));
+  max-width: calc(98 * var(--u));
+}
+
+.it-brand-logo--jk {
+  max-height: calc(52 * var(--u));
+  max-width: calc(114 * var(--u));
+}
+
+.it-brand-name {
+  font-family: "Old Standard", Georgia, serif;
+  font-weight: 700;
+  font-size: calc(10.5 * var(--u));
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: #ffffff;
+  white-space: nowrap;
+}
+
+.it-brand-role {
+  font-family: "Arimo", Arial, sans-serif;
+  font-size: calc(9.5 * var(--u));
+  letter-spacing: 0.08em;
+  color: rgba(244, 217, 147, 0.88);
+  margin-top: calc(2 * var(--u));
+}
+
+.it-brands-sep {
+  width: calc(1 * var(--u));
+  height: calc(58 * var(--u));
+  background: linear-gradient(
+    180deg,
+    rgba(244, 217, 147, 0) 0%,
+    rgba(244, 217, 147, 0.6) 50%,
+    rgba(244, 217, 147, 0) 100%
+  );
+  flex-shrink: 0;
 }
 
 /* ==========================================================================

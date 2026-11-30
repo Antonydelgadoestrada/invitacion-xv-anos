@@ -60,71 +60,83 @@ window.INVITACION_CONFIG = {
     titulo: "Itinerario",
     eventos: [
       {
-        hora: "19:00",
-        topHora: 172.42,
+        hora: "5:00",
+        topHora: 152,
         descripciones: [
-          { texto: "Recepción de invitados", top: 231.31 },
+          { texto: "Recepción de invitados", top: 210 },
         ],
       },
       {
-        hora: "19:30",
-        topHora: 275.90,
+        hora: "5:30",
+        topHora: 252,
         descripciones: [
-          { texto: "Entrada de la quinceañera", top: 349.99 },
-          { texto: "Protocolo de honor", top: 391.13 },
-          { texto: "Baile con el papa", top: 432.27 },
+          { texto: "Entrada quinceañera", top: 312 },
+          { texto: "Protocolo de honor", top: 342 },
+          { texto: "Baile con el papá", top: 372 },
         ],
       },
       {
-        hora: "20:30",
-        topHora: 475.66,
+        hora: "6:30",
+        topHora: 414,
         descripciones: [
-          { texto: "Fotos oficiales y tiktoks", top: 534.54 },
+          { texto: "Open bar / Ilimitado", top: 472 },
         ],
       },
       {
-        hora: "21:00",
-        topHora: 579.14,
+        hora: "7:00",
+        topHora: 514,
         descripciones: [
-          { texto: "Coreografía", top: 638.02 },
+          { texto: "Fotos instantáneas", top: 572 },
         ],
       },
       {
-        hora: "23:00",
-        topHora: 682.62,
+        hora: "8:00",
+        topHora: 614,
         descripciones: [
-          { texto: "Hora loca", top: 741.50 },
+          { texto: "Fotos oficiales y videos para redes", top: 672 },
         ],
       },
       {
-        hora: "00:00",
-        topHora: 786.10,
+        hora: "9:00",
+        topHora: 726,
         descripciones: [
-          { texto: "Happy Birthday\n\nFuegos artificiales", top: 852.00 },
+          { texto: "Inicio / Activaciones JK", top: 784 },
+        ],
+        destacado: true,
+      },
+      {
+        hora: "12:00",
+        topHora: 836,
+        descripciones: [
+          { texto: "Happy Birthday", top: 894 },
         ],
       },
       {
-        hora: "00:10",
-        topHora: 926.48,
+        hora: "12:30",
+        topHora: 940,
         descripciones: [
-          { texto: "Hora Loca", top: 991.22 },
+          { texto: "Activaciones JK", top: 998 },
         ],
-      },
-      {
-        hora: "01:00",
-        topHora: 1035.81,
-        descripciones: [
-          { texto: "Hora Loca", top: 1100.55 },
-        ],
-      },
-      {
-        hora: "03:00",
-        topHora: 1145.19,
-        descripciones: [
-          { texto: "Fin", top: 1209.93 },
-        ],
+        destacado: true,
       },
     ],
+    empresasDestacadas: {
+      eyebrow: "Con la presencia especial de",
+      items: [
+        {
+          nombre: "JK Producciones",
+          rol: "Activaciones & Show",
+          logo: "assets/media/logo-jk-white.png",
+          clase: "it-brand-logo--jk",
+        },
+        {
+          nombre: "DJ Matt",
+          rol: "Música en vivo",
+          logo: "assets/media/logo-dj-matt-white.png",
+          clase: "it-brand-logo--matt",
+        },
+      ],
+    },
   },
 
   // SECCIÓN 6: Ubicación (Letrero EX Fabrizzio P&G — San Juan Bosco 675, Sullana)
