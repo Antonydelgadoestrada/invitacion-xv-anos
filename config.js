@@ -11,10 +11,11 @@ window.INVITACION_CONFIG = {
   portada: {
     nombreLineas: ["Hellen", "Lucero"],
     subtitulo: "Mis xv Años",
-    // ID del video de YouTube para la música de fondo (original: Ricchi E Poveri - Sarà Perché Ti Amo)
-    youtubeVideoId: "m3xfP4M50wo",
+    // Canción de fondo local (recortada exactamente de 00:00 a 01:26 sin diálogos)
+    audioSrc: "assets/audio/esto-es-amor.mp3",
+    audioInicioSeg: 0,
+    audioFinSeg: 86,
     imagenFondo: "assets/media/portada-oceano.jpg",
-    imagenReproductor: "assets/media/MAHJs45Wv3M.png",
   },
 
   // SECCIÓN 2: Mensaje de bienvenida (Acuario azul)

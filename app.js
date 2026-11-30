@@ -7,15 +7,12 @@
   // 1. Título de la página
   document.title = cfg.tituloPagina || "Mis Quince Años";
 
-  // 2. SECCIÓN 0: Portada
+  // 2. SECCIÓN 0: Portada + Reproductor de audio automático (00:00 - 01:26)
   const portadaBg = document.getElementById("portada-bg-img");
-  const portadaPlayer = document.getElementById("portada-player-img");
   const portadaNombre = document.getElementById("portada-nombre");
   const portadaSubtitulo = document.getElementById("portada-subtitulo");
-  const portadaYoutube = document.getElementById("portada-youtube");
 
   if (portadaBg) portadaBg.src = cfg.portada.imagenFondo;
-  if (portadaPlayer) portadaPlayer.src = cfg.portada.imagenReproductor;
 
   if (portadaNombre) {
     portadaNombre.innerHTML = "";
@@ -30,10 +27,170 @@
     portadaSubtitulo.textContent = cfg.portada.subtitulo;
   }
 
-  if (portadaYoutube && cfg.portada.youtubeVideoId) {
-    portadaYoutube.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(
-      cfg.portada.youtubeVideoId
-    )}`;
+  // Control del reproductor de audio nativo (reproduce de 00:00 a 01:26 en bucle suave)
+  const bgAudio = document.getElementById("bg-audio");
+  const playerBox = document.getElementById("portada-player");
+  const ppTrack = document.getElementById("pp-track");
+  const ppFill = document.getElementById("pp-track-fill");
+  const ppThumb = document.getElementById("pp-track-thumb");
+  const ppPlayBtn = document.getElementById("pp-play-btn");
+  const ppPrevBtn = document.getElementById("pp-prev-btn");
+  const ppNextBtn = document.getElementById("pp-next-btn");
+  const ppHeartBtn = document.getElementById("pp-heart-btn");
+  const ppMuteBtn = document.getElementById("pp-mute-btn");
+  const musicFab = document.getElementById("music-fab");
+
+  if (bgAudio) {
+    const startSec = Number(cfg.portada.audioInicioSeg || 0);
+    const endSec = Number(cfg.portada.audioFinSeg || 86);
+    const fadeWindow = 1.8; // desvanecimiento suave antes de 01:26
+    let userPaused = false;
+
+    if (cfg.portada.audioSrc) {
+      bgAudio.src = cfg.portada.audioSrc;
+    }
+
+    function syncPlayerUI() {
+      const playing = !bgAudio.paused && !bgAudio.ended;
+      if (playerBox) {
+        playerBox.classList.toggle("is-playing", playing);
+        playerBox.classList.toggle("is-muted", bgAudio.muted);
+      }
+      if (musicFab) {
+        musicFab.classList.toggle("is-playing", playing);
+      }
+    }
+
+    function updateProgress() {
+      const t = Math.max(startSec, Math.min(endSec, bgAudio.currentTime || 0));
+      const pct = ((t - startSec) / Math.max(1, endSec - startSec)) * 100;
+      if (ppFill) ppFill.style.width = `${pct}%`;
+      if (ppThumb) ppThumb.style.left = `${pct}%`;
+      if (ppTrack) ppTrack.setAttribute("aria-valuenow", String(Math.round(t)));
+    }
+
+    function restartSegment(shouldPlay) {
+      bgAudio.currentTime = startSec;
+      bgAudio.volume = 1;
+      updateProgress();
+      if (shouldPlay) {
+        bgAudio.play().then(syncPlayerUI).catch(() => {});
+      }
+    }
+
+    bgAudio.addEventListener("timeupdate", () => {
+      const cur = bgAudio.currentTime;
+      if (cur >= endSec - 0.08) {
+        // Corta antes de que aparezcan voces después de 1:26 y vuelve suavemente al inicio
+        restartSegment(!bgAudio.paused);
+        return;
+      }
+      if (cur >= endSec - fadeWindow && !bgAudio.muted) {
+        const remaining = Math.max(0, endSec - cur);
+        bgAudio.volume = Math.max(0, Math.min(1, remaining / fadeWindow));
+      } else if (bgAudio.volume !== 1) {
+        bgAudio.volume = 1;
+      }
+      updateProgress();
+    });
+
+    bgAudio.addEventListener("ended", () => {
+      if (!userPaused) {
+        restartSegment(true);
+      } else {
+        syncPlayerUI();
+      }
+    });
+
+    bgAudio.addEventListener("play", syncPlayerUI);
+    bgAudio.addEventListener("pause", syncPlayerUI);
+
+    function togglePlay() {
+      if (bgAudio.paused) {
+        userPaused = false;
+        if (bgAudio.currentTime >= endSec - 0.2) {
+          bgAudio.currentTime = startSec;
+        }
+        bgAudio.volume = 1;
+        bgAudio.play().then(syncPlayerUI).catch(() => {});
+      } else {
+        userPaused = true;
+        bgAudio.pause();
+        syncPlayerUI();
+      }
+    }
+
+    if (ppPlayBtn) ppPlayBtn.addEventListener("click", togglePlay);
+    if (musicFab) musicFab.addEventListener("click", togglePlay);
+    if (ppPrevBtn) ppPrevBtn.addEventListener("click", () => {
+      userPaused = false;
+      restartSegment(true);
+    });
+    if (ppNextBtn) ppNextBtn.addEventListener("click", () => {
+      userPaused = false;
+      restartSegment(true);
+    });
+    if (ppHeartBtn) {
+      ppHeartBtn.addEventListener("click", () => {
+        ppHeartBtn.classList.toggle("is-liked");
+      });
+    }
+    if (ppMuteBtn) {
+      ppMuteBtn.addEventListener("click", () => {
+        bgAudio.muted = !bgAudio.muted;
+        syncPlayerUI();
+      });
+    }
+    if (ppTrack) {
+      ppTrack.addEventListener("click", (e) => {
+        const rect = ppTrack.getBoundingClientRect();
+        const ratio = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+        bgAudio.currentTime = startSec + ratio * (endSec - startSec);
+        bgAudio.volume = 1;
+        updateProgress();
+        if (bgAudio.paused) {
+          userPaused = false;
+          bgAudio.play().then(syncPlayerUI).catch(() => {});
+        }
+      });
+    }
+
+    // Intento inmediato de reproducción automática al abrir la tarjeta + desbloqueo en el primer toque
+    function unlockOnFirstInteraction() {
+      if (!userPaused && bgAudio.paused) {
+        bgAudio.volume = 1;
+        bgAudio.play().then(syncPlayerUI).catch(() => {});
+      }
+      ["pointerdown", "touchstart", "click", "keydown"].forEach((evt) => {
+        window.removeEventListener(evt, unlockOnFirstInteraction, true);
+      });
+    }
+
+    function attemptAutoplay() {
+      bgAudio.currentTime = startSec;
+      bgAudio.volume = 1;
+      const playPromise = bgAudio.play();
+      if (playPromise && typeof playPromise.then === "function") {
+        playPromise
+          .then(() => {
+            syncPlayerUI();
+          })
+          .catch(() => {
+            // Si el navegador bloquea autoplay sin gesto previo, inicia al primer toque en cualquier parte
+            syncPlayerUI();
+            ["pointerdown", "touchstart", "click", "keydown"].forEach((evt) => {
+              window.addEventListener(evt, unlockOnFirstInteraction, { capture: true, passive: true });
+            });
+          });
+      }
+    }
+
+    if (document.readyState === "complete") {
+      attemptAutoplay();
+    } else {
+      window.addEventListener("load", attemptAutoplay, { once: true });
+      attemptAutoplay();
+    }
   }
 
   // 3. SECCIÓN 1: Mensaje de bienvenida

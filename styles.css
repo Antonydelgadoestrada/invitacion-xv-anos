@@ -245,34 +245,205 @@ a {
   z-index: 2;
 }
 
-/* Gráfico del reproductor de música (sobre la ola suave central) */
-.portada-player-art {
+/* Reproductor interactivo minimalista en la portada (sincronizado 00:00 - 01:26) */
+.portada-player {
+  position: absolute;
   left: calc(68 * var(--u));
-  top: calc(378 * var(--u));
+  top: calc(384 * var(--u));
   width: calc(280 * var(--u));
-  height: calc(86 * var(--u));
-  z-index: 2;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: calc(16 * var(--u));
   filter: drop-shadow(0 calc(1 * var(--u)) calc(4 * var(--u)) rgba(255, 255, 255, 0.85));
 }
 
-.portada-player-art > img {
-  left: 0;
-  top: calc(-107.7 * var(--u));
-  width: calc(280 * var(--u));
-  height: calc(280 * var(--u));
+.pp-track {
+  position: relative;
+  width: calc(252 * var(--u));
+  height: calc(14 * var(--u));
+  display: flex;
+  align-items: center;
+  cursor: pointer;
 }
 
-/* Embed invisible de YouTube exactamente sobre el botón Play (técnica original de Canva F=1) */
-.portada-youtube-overlay {
+.pp-track::before {
+  content: "";
   position: absolute;
-  left: calc(42 * var(--u));
-  top: calc(342 * var(--u));
-  width: calc(332 * var(--u));
-  height: calc(186 * var(--u));
-  opacity: 0.001;
-  z-index: 5;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: calc(3 * var(--u));
+  transform: translateY(-50%);
+  background-color: #103263;
+  border-radius: calc(2 * var(--u));
+  opacity: 0.9;
+}
+
+.pp-track-fill {
+  position: absolute;
+  left: 0;
+  top: 50%;
+  height: calc(3 * var(--u));
+  width: 0%;
+  transform: translateY(-50%);
+  background-color: #0b2245;
+  border-radius: calc(2 * var(--u));
+}
+
+.pp-track-thumb {
+  position: absolute;
+  left: 0%;
+  top: 50%;
+  width: calc(10.5 * var(--u));
+  height: calc(10.5 * var(--u));
+  border-radius: 50%;
+  background-color: #0b2245;
+  transform: translate(-50%, -50%);
+  box-shadow: 0 0 0 calc(2 * var(--u)) rgba(255, 255, 255, 0.7);
+  transition: left 0.12s linear;
+}
+
+.pp-controls {
+  width: calc(256 * var(--u));
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.pp-icon-btn {
+  width: calc(30 * var(--u));
+  height: calc(30 * var(--u));
   border: 0;
+  background: transparent;
+  color: #0e2a54;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   cursor: pointer;
+  padding: 0;
+  transition: transform 0.15s ease, color 0.15s ease;
+}
+
+.pp-icon-btn:hover {
+  transform: scale(1.1);
+}
+
+.pp-icon-btn svg {
+  width: calc(22 * var(--u));
+  height: calc(22 * var(--u));
+}
+
+.pp-heart-btn.is-liked {
+  color: #c23b5a;
+}
+
+.pp-play-btn {
+  width: calc(54 * var(--u));
+  height: calc(54 * var(--u));
+  border-radius: 50%;
+  border: 0;
+  background-color: #0d274e;
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 calc(4 * var(--u)) calc(14 * var(--u)) rgba(13, 39, 78, 0.34);
+  transition: transform 0.15s ease, background-color 0.15s ease;
+}
+
+.pp-play-btn:hover {
+  transform: scale(1.06);
+  background-color: #163b72;
+}
+
+.pp-play-btn:active {
+  transform: scale(0.96);
+}
+
+.pp-play-btn svg {
+  width: calc(28 * var(--u));
+  height: calc(28 * var(--u));
+}
+
+.pp-pause-icon,
+.pp-vol-off {
+  display: none;
+}
+
+.portada-player.is-playing .pp-play-icon {
+  display: none;
+}
+
+.portada-player.is-playing .pp-pause-icon {
+  display: block;
+}
+
+.portada-player.is-muted .pp-vol-on {
+  display: none;
+}
+
+.portada-player.is-muted .pp-vol-off {
+  display: block;
+}
+
+/* Botón flotante de música en esquina inferior derecha */
+@keyframes fabPulse {
+  0%, 100% {
+    box-shadow: 0 4px 16px rgba(13, 39, 78, 0.35), 0 0 0 0 rgba(244, 217, 147, 0.55);
+  }
+  50% {
+    box-shadow: 0 4px 16px rgba(13, 39, 78, 0.35), 0 0 0 8px rgba(244, 217, 147, 0);
+  }
+}
+
+.music-fab {
+  position: fixed;
+  right: 16px;
+  bottom: 18px;
+  z-index: 900;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(244, 217, 147, 0.78);
+  background: rgba(16, 42, 78, 0.88);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 4px 16px rgba(13, 39, 78, 0.35);
+  transition: transform 0.16s ease, background-color 0.16s ease;
+}
+
+.music-fab:hover {
+  transform: scale(1.07);
+}
+
+.music-fab.is-playing {
+  animation: fabPulse 2.2s ease-in-out infinite;
+}
+
+.music-fab-icon {
+  width: 21px;
+  height: 21px;
+  color: #f4d993;
+}
+
+.music-fab-icon--pause {
+  display: none;
+}
+
+.music-fab.is-playing .music-fab-icon--note {
+  display: none;
+}
+
+.music-fab.is-playing .music-fab-icon--pause {
+  display: block;
 }
 
 /* ==========================================================================
